@@ -8,6 +8,7 @@ window.HUB_DATA.completed = {
       { text: "覆盖模型原理 / RAG / 调优 / 安全合规", cls: "blue" },
       { text: "纯实战经验沉淀", cls: "purple" }
     ],
+    quizCat: "ACA 易错",
     chapters: [
       {
         id: "aca-1",

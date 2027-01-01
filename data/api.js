@@ -7,6 +7,7 @@ window.HUB_DATA.api = {
     { text: "vLLM vs SGLang 架构对比", cls: "purple" },
     { text: "企业网关 + ZDR 合规护栏", cls: "green" }
   ],
+  quizCat: "API 与推理",
   chapters: [
     {
       id: "api-1",
@@ -126,6 +127,7 @@ window.HUB_DATA.api = {
       tab: "3. 企业级 AI 网关与合规治理",
       title: "生产必经之路：AI Gateway（路由/限流/熔断/计量）与数据安全合规",
       summary: "业务代码绝不能裸连某一家模型 API Key。企业级 AI 网关就像微服务架构里的 Nginx / Envoy + 财务审计台。",
+      svgKey: "gatewayInference",
       items: [
         {
           name: "AI 网关 5 大核心职责（对标微服务 API Gateway）",

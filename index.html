@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI 工程与架构深度学习站｜ACP 精讲 · API 架构 · Multi-Agent · 评测 · 资料库</title>
+  <title>AI 工程与架构深度学习站｜基础科普 · 8 大流程图 · ACP 精讲 · 50 题库 · 资料库</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -21,12 +21,12 @@
     <!-- 左侧导航栏 -->
     <aside class="sidebar" id="sidebar">
       <div class="brand">
-        <div class="brand-badge">AI ENGINEERING HUB · v3</div>
+        <div class="brand-badge">AI ENGINEERING HUB · v4</div>
         <h1>AI 工程与架构学习站</h1>
-        <p>第一性原理 · 大白话图解 · 官方开源资料库</p>
+        <p>零基础科普 · 8 大 SVG 流程图 · 50 题库 · 资料库</p>
         <div class="brand-btns">
           <button class="mini-btn" id="themeBtn">切换深色</button>
-          <button class="mini-btn primary" id="quickSearchBtn">56词秒搜</button>
+          <button class="mini-btn primary" id="quickSearchBtn">66词秒搜</button>
         </div>
       </div>
 
@@ -36,14 +36,17 @@
           <button class="nav-item active" data-tab="overview">
             <span>学习地图与进度总控</span><em class="tag info" id="navProgBadge">0%</em>
           </button>
+          <button class="nav-item" data-tab="diagrams">
+            <span>架构图谱与流程画廊</span><em class="tag done">8张SVG</em>
+          </button>
           <button class="nav-item" data-tab="resources">
-            <span>互联网精选资料库</span><em class="tag" id="navResCount">42+</em>
+            <span>互联网精选资料库</span><em class="tag" id="navResCount">40份</em>
           </button>
           <button class="nav-item" data-tab="glossary">
-            <span>全站术语词源秒搜</span><em class="tag" id="navGlossCount">56词</em>
+            <span>全站术语词源秒搜</span><em class="tag" id="navGlossCount">66词</em>
           </button>
           <button class="nav-item" data-tab="quiz">
-            <span>全科分层实战题库</span><em class="tag" id="navQuizBadge">0/28</em>
+            <span>全科分层实战题库</span><em class="tag" id="navQuizBadge">0/50</em>
           </button>
         </div>
 
@@ -58,9 +61,12 @@
         </div>
 
         <div class="nav-group">
-          <div class="nav-label">进行中 · 深度核心主课</div>
+          <div class="nav-label">零基础科普 &amp; 进阶主课</div>
+          <button class="nav-item" data-tab="foundations">
+            <span>00 基础概念科普馆</span><em class="tag done">新·必看</em>
+          </button>
           <button class="nav-item" data-tab="acp">
-            <span>01 阿里云 ACP 全套精讲</span><em class="tag hot">7章重点</em>
+            <span>01 阿里云 ACP 全套精讲</span><em class="tag hot">8章重点</em>
           </button>
           <button class="nav-item" data-tab="api">
             <span>02 大模型 API 架构与合规</span><em class="tag prog">精讲</em>
@@ -80,7 +86,7 @@
       <div class="sidebar-foot">
         <div class="foot-stat">
           <span>章节打卡进度</span>
-          <strong id="sidebarProgText">0 / 25 章</strong>
+          <strong id="sidebarProgText">0 / 29 章</strong>
         </div>
         <div class="prog-track"><div class="prog-fill" id="sidebarProgBar" style="width:0%"></div></div>
         <button class="reset-link" id="resetProgressBtn">重置本地学习与刷题记录</button>
@@ -97,6 +103,8 @@
 
   <!-- 数据模块（纯脚本加载，离线 file:// 与 GitHub Pages 均可零报错运行） -->
   <script>window.HUB_DATA = {};</script>
+  <script src="data/diagrams.js"></script>
+  <script src="data/foundations.js"></script>
   <script src="data/completed.js"></script>
   <script src="data/acp.js"></script>
   <script src="data/api.js"></script>

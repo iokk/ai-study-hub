@@ -7,6 +7,7 @@ window.HUB_DATA.acp = {
     { text: "单选 + 多选（多选分值高，宁缺毋滥）", cls: "blue" },
     { text: "V2.1 六大权重全覆盖 + 开源资料库", cls: "green" }
   ],
+  quizCat: "ACP 专项",
   examWeights: [
     { ch: "第 1 章", mod: "大模型检索增强（RAG）", weight: "20% - 24%", focus: "文档解析 OCR、Chunking/Overlap、Embedding、BM25 混合检索、Rerank、高级检索（句子窗口/自动合并）、RAGAS 评测", diff: "最高权重 · 细节最杂" },
     { ch: "第 2 章", mod: "大模型应用开发与 API", weight: "16% - 17%", focus: "OpenAI 兼容 / 百炼 DashScope API、流式 SSE 与 Batch 批处理、多轮 History 维护、通义千问选型、LangChain / LlamaIndex / Dify", diff: "重代码逻辑与参数辨析" },
@@ -286,6 +287,7 @@ for chunk in resp:
       tab: "第 3 章｜微调与模型蒸馏 (16%)",
       title: "第 3 章：模型微调（SFT / LoRA / QLoRA）、数据工程与模型蒸馏",
       summary: "深刻理解「何时微调、怎么低成本微调、怎么用蒸馏降本提速、怎么避免过拟合与灾难性遗忘」。",
+      svgKey: "finetuneCompare",
       items: [
         {
           name: "3.1 全参微调 vs LoRA vs QLoRA vs 持续预训练（CPT）",
@@ -330,6 +332,7 @@ for chunk in resp:
       tab: "第 4 章｜Agent 与多模态 (12-16%)",
       title: "第 4 章：Agent 运行机制、Function Calling、ReAct、MCP 与多模态",
       summary: "彻底厘清「模型不执行代码，宿主机才执行」的 Function Calling 完整时序，吃透 ReAct、MCP 与多模态编排。",
+      svgKey: "functionCallingSeq",
       items: [
         {
           name: "4.1 Function Calling（工具调用）的 5 步真实执行流",

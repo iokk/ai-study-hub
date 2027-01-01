@@ -7,6 +7,7 @@ window.HUB_DATA.pillars = {
     { text: "内置 Token 成本 & 缓存 ROI 算账器", cls: "amber" },
     { text: "14 天轻量化啃透计划 + 经典书单", cls: "green" }
   ],
+  quizCat: "铁三角学科",
   chapters: [
     {
       id: "pil-1",
@@ -57,6 +58,7 @@ window.HUB_DATA.pillars = {
       tab: "方向三｜Agent 控制论与 Harness",
       title: "Agent 控制论（Cybernetics & Harness Engineering）：用确定性护栏驾驭概率引擎",
       summary: "AI 工程最核心的哲学矛盾：内核（LLM）是概率的、非确定性的；而生产业务要求确定性、可审计、可回滚。解决这个矛盾的学科就是控制论与 Harness 工程。",
+      svgKey: "eddLoop",
       items: [
         {
           name: "3 条一听就拍大腿的经典控制论法则",

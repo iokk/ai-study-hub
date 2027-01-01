@@ -8,6 +8,7 @@ window.HUB_DATA.agents = {
       { text: "Anthropic 5 大模式全拆解", cls: "purple" },
       { text: "状态隔离 + 反模式排雷", cls: "green" }
     ],
+    quizCat: "Multi-Agent",
     simSteps: [
       {
         label: "Step 1｜用户输入 + 挂载工具清单",
@@ -107,6 +108,7 @@ while step < MAX_STEPS:
         tab: "2. Anthropic 5 大编排模式 vs 自主 Agent",
         title: "生产级架构选型：优先用确定性 Workflow，按需才升到自主 Agent",
         summary: "Anthropic 工程团队的黄金忠告：Workflow 是代码定好路径、LLM 填内容；Agent 是 LLM 自己定路径。越可控越便宜的方案越先用。",
+        svgKey: "agentPatterns",
         table: {
           caption: "6 种主流 Agentic 架构模式全景对比（从简单可控到高度自主）",
           headers: ["模式名称", "核心机制（大白话）", "最佳适用场景", "核心风险与防线"],
@@ -174,6 +176,7 @@ while step < MAX_STEPS:
       { text: "三层评测金字塔 + 双维度指标", cls: "blue" },
       { text: "Langfuse / DeepEval / Ragas / Promptfoo", cls: "green" }
     ],
+    quizCat: "评测与可观测",
     traceSpans: [
       {
         id: "sp0",
@@ -248,6 +251,7 @@ while step < MAX_STEPS:
         tab: "2. 评测三层金字塔与双维度指标",
         title: "告别“肉眼试 3 条觉得还行”：给概率型 AI 建一套 CI/CD 考场",
         summary: "每次改 Prompt、换模型、调分块参数，如果没有自动化评测集，你根本不知道是“改好了 1 个案例，同时弄坏了另外 20 个”。",
+        svgKey: "eddLoop",
         items: [
           {
             name: "评测三层金字塔（从快省稳到人脑兜底）",
