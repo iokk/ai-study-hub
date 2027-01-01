@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 架构全科浓缩学习站｜单文件 All-in-One（总表 + 5大核心课 + 全词秒搜 + 自测）</title>
+<style>
+  :root {
+    --bg: #f6f5f0;
+    --surface: #ffffff;
+    --soft: #f0eee7;
+    --border: #e2dfd5;
+    --ink: #18181b;
+    --sub: #52525b;
+    --muted: #71717a;
+    --accent: #0f766e;
+    --accent-soft: #ccfbf1;
+    --accent-ink: #115e59;
+    --blue: #1d4ed8;
+    --blue-soft: #dbeafe;
+    --warn: #b45309;
+    --warn-soft: #fef3c7;
+    --red: #be123c;
+    --red-soft: #ffe4e6;
+    --shadow: 0 1px 3px rgba(15,23,42,.06), 0 8px 24px rgba(15,23,42,.04);
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --soft: #1e293b;
+    --border: #273449;
+    --ink: #f1f5f9;
+    --sub: #cbd5e1;
+    --muted: #94a3b8;
+    --accent: #2dd4bf;
+    --accent-soft: rgba(45,212,191,.15);
+    --accent-ink: #5eead4;
+    --blue: #60a5fa;
+    --blue-soft: rgba(96,165,250,.15);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251,191,36,.15);
+    --red: #fb7185;
+    --red-soft: rgba(251,113,133,.15);
+    --shadow: 0 2px 10px rgba(0,0,0,.35);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* App Shell */
+  .shell {
+    display: grid;
+    grid-template-columns: 248px 1fr;
+    max-width: 1280px;
+    margin: 0 auto;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .shell { grid-template-columns: 1fr; }
+    .sidebar { position: static !important; height: auto !important; border-right: none !important; border-bottom: 1px solid var(--border); padding: 14px !important; }
+    .nav-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .nav-btn { width: auto !important; padding: 7px 11px !important; font-size: 12.5px !important; margin-bottom: 0 !important; }
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    padding: 20px 16px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+  }
+  .brand {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+  .brand-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .side-actions {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .mini-btn {
+    flex: 1;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--soft);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .mini-btn:hover { border-color: var(--accent); }
+
+  .nav-group {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    margin: 14px 0 6px 6px;
+  }
+  .nav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    text-align: left;
+    padding: 9px 11px;
+    margin-bottom: 4px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--sub);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .nav-btn:hover { background: var(--soft); color: var(--ink); }
+  .nav-btn.active { background: var(--accent); color: #fff; }
+  [data-theme="dark"] .nav-btn.active { color: #042f2e; }
+  .nav-tag {
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(127,127,127,.16);
+    font-weight: 700;
+  }
+  .nav-btn.active .nav-tag { background: rgba(255,255,255,.22); }
+
+  /* Main content */
+  .main {
+    padding: 22px 24px 64px;
+    min-width: 0;
+  }
+  @media (max-width: 860px) { .main { padding: 14px 14px 48px; } }
+
+  .view { display: none; }
+  .view.active { display: block; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .card h1 { margin: 0 0 6px; font-size: 20px; }
+  .card h2 { margin: 0 0 8px; font-size: 17px; }
+  .card h3 { margin: 14px 0 6px; font-size: 15px; }
+  .lead { margin: 0 0 12px; color: var(--sub); font-size: 13.8px; }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: var(--soft);
+    color: var(--sub);
+    white-space: nowrap;
+  }
+  .badge.ok { background: var(--accent-soft); color: var(--accent-ink); }
+  .badge.info { background: var(--blue-soft); color: var(--blue); }
+  .badge.warn { background: var(--warn-soft); color: var(--warn); }
+  .badge.bad { background: var(--red-soft); color: var(--red); }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .kpi {
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 12px 14px;
+  }
+  .kpi .l { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .kpi .v { font-size: 22px; font-weight: 800; margin: 2px 0; }
+  .kpi .s { font-size: 12px; color: var(--sub); }
+
+  .bar { height: 7px; background: var(--border); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .bar > i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .box {
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .box h4 { margin: 0 0 5px; font-size: 14px; }
+  .box p { margin: 0 0 5px; font-size: 13.3px; color: var(--sub); }
+  .box p:last-child { margin-bottom: 0; }
+
+  .callout {
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 11px 14px;
+    border-radius: 0 9px 9px 0;
+    margin: 10px 0;
+    font-size: 13.6px;
+  }
+  .callout.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+  .callout.info { border-left-color: var(--blue); background: var(--blue-soft); }
+
+  .table-wrap { overflow-x: auto; margin: 8px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.2px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--soft); font-weight: 700; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+
+  code {
+    background: var(--soft);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 12.4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  pre {
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 11px 13px;
+    overflow-x: auto;
+    font-size: 12.4px;
+    line-height: 1.55;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    margin: 8px 0;
+  }
+
+  /* Interactive controls */
+  .step-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .step-btn {
+    padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--soft); color: var(--ink); font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .step-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+  .trace-grid { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 12px; }
+  @media (max-width: 720px) { .trace-grid { grid-template-columns: 1fr; } }
+  .span-btn {
+    display: block; width: 100%; text-align: left; padding: 8px 11px; margin-bottom: 6px;
+    border-radius: 8px; border: 1px solid var(--border); background: var(--soft);
+    color: var(--ink); cursor: pointer; font-size: 12.8px;
+  }
+  .span-btn.child { margin-left: 14px; width: calc(100% - 14px); }
+  .span-btn.active { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+
+  .search {
+    width: 100%; padding: 10px 13px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--soft);
+    color: var(--ink); font-size: 14px; margin-bottom: 12px;
+  }
+
+  /* Accordion */
+  .qa { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; overflow: hidden; }
+  .qa-h {
+    width: 100%; text-align: left; padding: 11px 14px; background: var(--soft);
+    border: none; color: var(--ink); font-size: 13.8px; font-weight: 700; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .qa-b { display: none; padding: 12px 14px; font-size: 13.5px; color: var(--sub); border-top: 1px solid var(--border); }
+  .qa.open .qa-b { display: block; }
+
+  /* Quiz */
+  .q-card { border: 1px solid var(--border); border-radius: 11px; padding: 14px 16px; margin-bottom: 12px; }
+  .q-title { font-weight: 700; margin: 0 0 10px; font-size: 14px; }
+  .opt {
+    display: block; width: 100%; text-align: left; padding: 9px 12px; margin-bottom: 7px;
+    border-radius: 8px; border: 1px solid var(--border); background: var(--soft);
+    color: var(--ink); font-size: 13.3px; cursor: pointer; line-height: 1.48;
+  }
+  .opt:hover:not(:disabled) { border-color: var(--accent); }
+  .opt.ok { background: var(--accent-soft); border-color: var(--accent); font-weight: 700; }
+  .opt.bad { background: var(--red-soft); border-color: var(--red); }
+  .fb { display: none; margin-top: 8px; padding: 9px 12px; border-radius: 8px; font-size: 13px; background: var(--soft); border-left: 3px solid var(--accent); }
+  .fb.show { display: block; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">AI 架构浓缩学习站</div>
+    <div class="brand-sub">All-in-One 单文件版 · 2027.01</div>
+    <div class="side-actions">
+      <button class="mini-btn" id="themeBtn" type="button">切换深色</button>
+      <button class="mini-btn" onclick="goView('v-dict')" type="button">秒搜词典</button>
+    </div>
+
+    <div class="nav-list">
+      <div class="nav-group">学习总控</div>
+      <button class="nav-btn active" data-view="v-home" type="button">总表与掌握度 <span class="nav-tag" id="sideAvg">32%</span></button>
+      <button class="nav-btn" data-view="v-dict" type="button">全站术语秒搜 <span class="nav-tag">26词</span></button>
+      <button class="nav-btn" data-view="v-quiz" type="button">全科 8 题快测 <span class="nav-tag" id="sideQuiz">0/8</span></button>
+
+      <div class="nav-group">5 大浓缩主课</div>
+      <button class="nav-btn" data-view="v-acp" type="button">01 阿里云 ACP 浓缩 <span class="nav-tag">L2</span></button>
+      <button class="nav-btn" data-view="v-token" type="button">02 Token 分销与面试 <span class="nav-tag">L2</span></button>
+      <button class="nav-btn" data-view="v-multi" type="button">03 Multi-Agent 原理 <span class="nav-tag">L1</span></button>
+      <button class="nav-btn" data-view="v-eval" type="button">04 评测与可观测性 <span class="nav-tag">L1</span></button>
+      <button class="nav-btn" data-view="v-triad" type="button">05 铁三角学科与书单 <span class="nav-tag">L1</span></button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- VIEW 0: HOME / MASTER TABLE -->
+    <section class="view active" id="v-home">
+      <div class="card">
+        <h1>我的 AI 架构学习总表（单文件一站全收）</h1>
+        <p class="lead">把之前分散在 8 个 HTML 里的核心知识全部浓缩进这一页：随时切换左侧目录、顶栏秒搜术语、离线也能秒开，刷完题自动更新进度。</p>
+
+        <div class="kpi-row">
+          <div class="kpi"><div class="l">8 板块综合进度</div><div class="v" id="homeAvg">32%</div><div class="bar"><i id="homeBar" style="width:32%"></i></div></div>
+          <div class="kpi"><div class="l">已拿证底座</div><div class="v">2 项 ✅</div><div class="s">飞书 FDE · 阿里云 ACA</div></div>
+          <div class="kpi"><div class="l">全科自测战绩</div><div class="v" id="homeQuiz">0 / 8</div><div class="s">随时重测，本地记忆</div></div>
+          <div class="kpi"><div class="l">推荐今日 10 分钟</div><div class="v" style="font-size:16px;">03 Multi-Agent 循环</div><div class="s">点开 4 步模拟器秒懂</div></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>板块</th><th>当前程度</th><th>浓缩精华已收进本页？</th><th>下一步动作</th></tr></thead>
+            <tbody>
+              <tr><td><strong>01 阿里云 ACP 认证</strong></td><td><span class="badge info">L2 · 55%</span></td><td>✅ 点左侧「01 阿里云 ACP」</td><td>刷 920 题库错题 + PAI 组件</td></tr>
+              <tr><td><strong>02 AI Token 销售与架构面试</strong></td><td><span class="badge ok">L2 · 65%</span></td><td>✅ 点左侧「02 Token 分销」</td><td>过 3 轮严苛面试官口头模拟</td></tr>
+              <tr><td><strong>03 非结构化清洗 + 混合检索</strong></td><td><span class="badge info">L1→L2 · 45%</span></td><td>✅ 已含在 ACP + 词典</td><td>补 1 次真实文档清洗召回对比</td></tr>
+              <tr><td><strong>04 Text-to-SQL 对接数仓</strong></td><td><span class="badge bad">L0 · 0%</span></td><td>⏳ 待开新课</td><td>学 Schema 注入 + 只读沙箱</td></tr>
+              <tr><td><strong>05 Dify / LangChain PoC 验收</strong></td><td><span class="badge warn">L1 · 20%</span></td><td>⏳ 待专项浓缩</td><td>补标准 PoC 验收指标表</td></tr>
+              <tr><td><strong>06 Multi-Agent 协作</strong></td><td><span class="badge warn">L1 · 25%</span></td><td>✅ 点左侧「03 Multi-Agent」</td><td>先跑通 4 步循环 + 4 种拓扑</td></tr>
+              <tr><td><strong>07 Agent 评测与可观测性</strong></td><td><span class="badge warn">L1 · 25%</span></td><td>✅ 点左侧「04 评测可观测」</td><td>点一遍 Trace 树探针 + 防偏见</td></tr>
+              <tr><td><strong>08 上下文 / FinOps / 控制论</strong></td><td><span class="badge warn">L1 · 20%</span></td><td>✅ 点左侧「05 铁三角学科」</td><td>按 14 天路线啃 6 篇必读原文</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: ACP CONDENSED -->
+    <section class="view" id="v-acp">
+      <div class="card">
+        <h1>01｜阿里云大模型 ACP 考纲极简浓缩</h1>
+        <p class="lead">只保留最容易绕晕的 4 组硬核考点，大白话一眼背牢。</p>
+
+        <div class="grid-2">
+          <div class="box">
+            <h4>① 阿里云 PAI 三个英文缩写怎么死记？</h4>
+            <p><code>DSW</code> = Data Science <strong>Workshop</strong>（工作坊：写代码调试的在线笔记本）</p>
+            <p><code>DLC</code> = Deep Learning <strong>Containers</strong>（集装箱：多卡分布式大规模炼丹训练）</p>
+            <p><code>EAS</code> = Elastic Algorithm <strong>Service</strong>（上线服务：一键把模型变成高并发 API）</p>
+          </div>
+          <div class="box">
+            <h4>② 采样参数怎么调？</h4>
+            <p><strong>Temperature（温度）</strong>：越低越严谨死板（代码/客服用 0–0.3），越高越放飞创意（写文案 0.7–0.9）。</p>
+            <p><strong>Top-K / Top-P</strong>：Top-K 固定只从概率最高前 K 个词里抽；Top-P 按累计概率（如 0.9）动态截断候选池。</p>
+          </div>
+          <div class="box">
+            <h4>③ RAG 检索三兄弟（稠密 / 稀疏 / Rerank）</h4>
+            <p><strong>稠密向量（Dense）</strong>：把整句话压成全是小数的数组（如 1536 维），懂“意思相近”（买手机≈选购智能手机）。</p>
+            <p><strong>稀疏检索（Sparse / BM25）</strong>：词典里只给出现的词标分，绝大部分是 0，专抓精准专有名词、货号、报错码。</p>
+            <p><strong>混合检索 + Rerank</strong>：两路各召回 Top-50，用 RRF 融合，再用精排模型（Cross-Encoder）重打分挑出 Top-5。</p>
+          </div>
+          <div class="box">
+            <h4>④ 微调 LoRA vs QLoRA</h4>
+            <p><strong>LoRA</strong>：冻住原模型几十亿参数不动，旁边贴两张小贴纸（低秩矩阵）只训贴纸，省显存又好切换。</p>
+            <p><strong>QLoRA</strong>：先把原模型压缩成 4-bit（Quantization 量化瘦身），再贴 LoRA 贴纸，消费级显卡也能微调大模型。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: TOKEN SALES CONDENSED -->
+    <section class="view" id="v-token">
+      <div class="card">
+        <h1>02｜AI Token 跨境分销与架构销售浓缩</h1>
+        <p class="lead">面试官拷问的 4 张底牌：核心指标、PII/ZDR 协议、打折真相、国内对公/对私业务链。</p>
+
+        <h3>A. 5 个必背指标（一句话秒答）</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>指标</th><th>大白话含义</th><th>生产红线 / 算账意义</th></tr></thead>
+            <tbody>
+              <tr><td><strong>TTFT</strong></td><td>首字延迟（发问到蹦出第 1 个字）</td><td>对话场景最好 &lt;1.5s，决定了用户觉得“卡不卡”。</td></tr>
+              <tr><td><strong>P50 / P95</strong></td><td>中位数 / 95% 请求都不慢于这个数</td><td>平均值会骗人，大客 SLA 合同全盯 P95/P99。</td></tr>
+              <tr><td><strong>Prompt Cache + Sticky</strong></td><td>静态前缀放开头 + 路由粘在同一上游节点</td><td>命中率做到 60%–85%，输入成本直降 50%–90%。</td></tr>
+              <tr><td><strong>PII（非 PI）</strong></td><td>个人可识别信息（直接：姓名/身份证；间接：生日+邮编+岗位）</td><td>数据出境前在境内网关用正则+Presidio 替换为占位符。</td></tr>
+              <tr><td><strong>ZDR（非 CDR）</strong></td><td>零数据留存（内存阅后即焚，消除 30–90 天防滥用落盘）</td><td><strong>No Training ≠ ZDR</strong>；正文不留，但计费/SLA 元数据必留。</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>B. 为什么能打折？5 层供货光谱（企业只碰前 3 层）</h3>
+        <div class="grid-2">
+          <div class="box">
+            <h4>✅ 合规可签 ToB 合同（3 层）</h4>
+            <p>1. <strong>云代理返点 + 年框集采（8.0–9.2 折）</strong>：AWS/GCP/Azure 代理返点 5%–15%。</p>
+            <p>2. <strong>PTU 错峰拼车 + Flex/FP8 分级（6.0–8.0 折）</strong>：同款合规模型因量化与 SLA 价差可达 9–19 倍。</p>
+            <p>3. <strong>工程套利（实际账单 4.0–6.0 折）</strong>：Batch 半价 + Sticky Cache + 大小模型路由。</p>
+          </div>
+          <div class="box">
+            <h4>❌ 高危禁区（严禁混入企业池）</h4>
+            <p>4. <strong>灰产（4–7 折）</strong>：收初创云赠金券变现，违反云厂商条款，随时整号清零断供。</p>
+            <p>5. <strong>黑产（2–4 折）</strong>：盗卡、逆向网页版、表面卖旗舰后台偷偷换小模型掺水。</p>
+            <p><strong>对公红线：</strong>境内主体签技术服务合同 + 开 6% 专票四流合一 + 企业池与普通池物理隔离。</p>
+          </div>
+        </div>
+
+        <div class="callout info">
+          <strong>2026 四大厂商 ZDR 暗坑速记：</strong>OpenAI 需审批 + PSP 隔离安全扫描；Anthropic 前沿 <code>Covered Models</code> 强制 30 天留存需特批；AWS Bedrock 开 <code>none</code> 后强日志第三方模型会报错；Google Vertex 必须关 <code>disableCache: true</code> 且开联网 Grounding 会打破 ZDR。
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: MULTI-AGENT FOUNDATIONS -->
+    <section class="view" id="v-multi">
+      <div class="card">
+        <h1>03｜单 Agent 循环 &amp; Multi-Agent 协作底层原理</h1>
+        <p class="lead">剥开外壳，单 Agent = 一个 <code>while</code> 循环；Multi-Agent = 把单体应用拆成微服务（独立上下文 + 共享精简 State + 外置熔断）。</p>
+
+        <h3>点 4 步模拟器，看清 Agent 底层怎么调工具：</h3>
+        <div class="step-btns" id="loopBtns">
+          <button class="step-btn active" data-s="0" type="button">1. 发 messages[] 给 LLM</button>
+          <button class="step-btn" data-s="1" type="button">2. LLM 吐 tool_call</button>
+          <button class="step-btn" data-s="2" type="button">3. 后端查库塞回结果</button>
+          <button class="step-btn" data-s="3" type="button">4. 再次发 LLM 得终答</button>
+        </div>
+        <div class="box" id="loopOut"></div>
+
+        <h3>为什么拆 Multi-Agent &amp; 4 种生产拓扑</h3>
+        <div class="grid-2" style="margin-top:10px;">
+          <div class="box">
+            <h4>什么时候必须拆？（3 个物理瓶颈）</h4>
+            <p>1. <strong>Context Rot</strong>：循环十几轮后上下文堆满噪音，变忘事且变贵。</p>
+            <p>2. <strong>Tool 过载</strong>：超过 15–20 个工具时模型像看 50 页菜单频繁选错。</p>
+            <p>3. <strong>角色冲突</strong>：同一个窗口自己写自己审，天然自我合理化放水。</p>
+          </div>
+          <div class="box">
+            <h4>4 种主流拓扑（别搞自由群聊！）</h4>
+            <p>1. <strong>流水线 Pipeline</strong>：单向交接 JSON，确定性最高（如你的日报/出图）。</p>
+            <p>2. <strong>主管-工人 Supervisor</strong>：总管拆单，子 Agent 当工具返回 3 行摘要。</p>
+            <p>3. <strong>路由移交 Handoff</strong>：前台分诊后直接转接售后/专职 Agent。</p>
+            <p>4. <strong>生成-盲审 Critic</strong>：独立窗口不看原推导直接挑刺；配 <code>max_turns</code> + 预算锁防死循环。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: EVALS & OBSERVABILITY -->
+    <section class="view" id="v-eval">
+      <div class="card">
+        <h1>04｜Agent 评测（Evals）与可观测性（Observability）</h1>
+        <p class="lead"><strong>DevOps 秒懂翻译：</strong>可观测性 = AI 版 Jaeger/OpenTelemetry（抓出返回 HTTP 200 却静默胡说的故障）；评测 = AI 版 <code>pytest</code> 回归测试套件。</p>
+
+        <h3>点左侧 Trace 树，30 秒看懂黑匣子怎么抓出“HTTP 200 幻觉”：</h3>
+        <div class="trace-grid">
+          <div>
+            <button class="span-btn active" data-sp="root" type="button">Trace Root · tr_8921（HTTP 200 · 👎 差评）</button>
+            <button class="span-btn child" data-sp="s1" type="button">├─ Span 1 · Retrieval 检索 SOP（210ms）</button>
+            <button class="span-btn child" data-sp="s2" type="button">├─ Span 2 · LLM 选工具（单号去横杠 ⚠️）</button>
+            <button class="span-btn child" data-sp="s3" type="button">├─ Span 3 · Tool 查订单（返回空 []）</button>
+            <button class="span-btn child" data-sp="s4" type="button">└─ Span 4 · LLM 生成终答（编造明天发 ❌）</button>
+          </div>
+          <div class="box">
+            <h4 id="spTitle"></h4>
+            <p id="spDesc"></p>
+            <pre id="spCode"></pre>
+          </div>
+        </div>
+
+        <h3>三层评测漏斗 + 防裁判偏见</h3>
+        <div class="grid-3" style="margin-top:10px;">
+          <div class="box">
+            <h4>80% 代码确定性断言</h4>
+            <p>零成本、100% 稳：JSON 合法、SQL 可跑、必调工具命中、延迟与费用未超线。</p>
+          </div>
+          <div class="box">
+            <h4>15% LLM-as-a-Judge</h4>
+            <p>按 0/1 细粒度 Rubric 判忠实度（Faithfulness）。防 3 偏见：<strong>换位置、控长度、跨厂裁判</strong>。</p>
+          </div>
+          <div class="box">
+            <h4>5% 人工 + Golden Set</h4>
+            <p>把线上翻车 Trace 脱敏收进 50–100 题黄金集，每次改 Prompt/模型前必跑 CI 回归。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: IRON TRIAD DISCIPLINES -->
+    <section class="view" id="v-triad">
+      <div class="card">
+        <h1>05｜AI 工程铁三角：母学科与 2025–2026 必读资料</h1>
+        <p class="lead">模型每季度都在换，这 3 组 50 年经典母学科 + 6 份一线实战资料，啃透了管用十年。</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>工程方向</th><th>背后经典母学科</th><th>你的天然优势</th><th>最优先精读的 2 份资料</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>1. 上下文治理</strong><br>Context Engineering</td>
+                <td>OS 虚拟内存（窗口=RAM、文件=磁盘）、信息论降熵、<strong>图书情报知识组织</strong>、DBMS 缓存池</td>
+                <td>图情硕士背景天然懂清洗、标引与按需召回</td>
+                <td>① Anthropic《Effective Context Engineering for AI Agents》<br>② Manus《Lessons from Building Manus》</td>
+              </tr>
+              <tr>
+                <td><strong>2. Token 单位经济学</strong><br>AI FinOps</td>
+                <td>计算机体系结构（Prefill 算力受限 vs Decode 显存带宽受限）、云 FinOps、运筹路由调度</td>
+                <td>AI 中转站计费核验 + p50/p95 延迟测评</td>
+                <td>① FinOps Foundation AI 框架（finops.org）<br>② Synthorai《LLM Prompt Caching 指南》+ vLLM/LiteLLM</td>
+              </tr>
+              <tr>
+                <td><strong>3. Agent 控制论</strong><br>Cybernetics &amp; Harness</td>
+                <td>维纳闭环负反馈（1948）、<strong>艾什比必要多样性定律（1956）</strong>、Stafford Beer VSM 组织控制论</td>
+                <td>你的 10 条 Agent 经验与跨窗口盲审实践</td>
+                <td>① Anthropic《Effective Harnesses for Long-Running Agents》<br>② W. Ross Ashby《An Introduction to Cybernetics》</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout warn">
+          <strong>3 句最值钱的底层金句：</strong><br>
+          · <strong>上下文治理：</strong>4 把手术刀——缩减（Compaction）、外置（文件系统 Offloading）、隔离（子 Agent）、前缀锁死（KV Cache）。<br>
+          · <strong>Token 经济学：</strong>盯 <code>Cost Per Resolved Task</code>（单任务真实成本），警惕单价大跌但多轮膨胀导致账单反涨的“推理悖论”。<br>
+          · <strong>Agent 控制论：</strong>艾什比定律决定了人肉逐行盯梢必崩，必须用自动化测试/Hook/边界门禁（Harness）去吸收 90% 变化。
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: GLOBAL GLOSSARY SEARCH -->
+    <section class="view" id="v-dict">
+      <div class="card">
+        <h1>全站高频术语一键秒搜（26 个核心词）</h1>
+        <p class="lead">忘了哪个缩写直接打字筛选（支持英文、中文、场景关键词）。</p>
+        <input class="search" id="dictSearch" type="text" placeholder="输入关键词秒搜，例如：ZDR、BM25、DSW、Prefill、Trace、Ashby、Handoff...">
+        <div class="table-wrap">
+          <table id="dictTable">
+            <thead><tr><th>术语</th><th>板块</th><th>大白话一秒懂</th></tr></thead>
+            <tbody>
+              <tr><td><strong>DSW / DLC / EAS</strong></td><td>ACP</td><td>阿里云 PAI 三件套：Workshop 写代码调试 / Containers 多卡训练 / Service 一键上线 API</td></tr>
+              <tr><td><strong>LoRA / QLoRA</strong></td><td>ACP</td><td>冻住原模型只训旁边小贴纸；QLoRA 先把原模型 4-bit 瘦身再贴纸</td></tr>
+              <tr><td><strong>Dense / Sparse / BM25</strong></td><td>ACP</td><td>稠密向量懂近义词；稀疏/BM25 抓精确专有名词与货号；混合+Rerank 精排最稳</td></tr>
+              <tr><td><strong>Top-K / Top-P / Temp</strong></td><td>ACP</td><td>控制抽词范围与发散度：严谨写代码温度压低（0–0.2），创意文案调高</td></tr>
+              <tr><td><strong>TTFT</strong></td><td>Token</td><td>Time To First Token，首字延迟，决定对话体感卡不卡</td></tr>
+              <tr><td><strong>P50 / P95</strong></td><td>Token</td><td>50%/95% 请求都不超过该延迟；大客 SLA 必看 P95，不看会骗人的平均值</td></tr>
+              <tr><td><strong>Prompt Cache / Sticky</strong></td><td>Token</td><td>静态前缀放开头 + 路由粘在同一节点，吃满 50%–90% 缓存读折扣</td></tr>
+              <tr><td><strong>PII（非 PI）</strong></td><td>Token</td><td>个人可识别信息（含直接标识符 + 生日/邮编等准标识符），出境前需网关脱敏</td></tr>
+              <tr><td><strong>ZDR（非 CDR）</strong></td><td>Token</td><td>零数据留存：正文内存阅后即焚，消除 30–90 天滥用审核落盘；计费元数据必留</td></tr>
+              <tr><td><strong>MAC / PTU</strong></td><td>Token</td><td>MAC 年度最低消费承诺；PTU 预留包月吞吐算力（稳态保底 + 弹性溢出）</td></tr>
+              <tr><td><strong>ReAct 循环</strong></td><td>Agent</td><td>Reasoning + Acting：外层 while 循环驱动“思考→调工具→拿结果→再思考”</td></tr>
+              <tr><td><strong>Context Rot</strong></td><td>上下文</td><td>上下文腐烂：长对话塞满噪音导致注意力稀释、忘记开头规则</td></tr>
+              <tr><td><strong>Typed State</strong></td><td>Multi-Agent</td><td>强类型精简 JSON 状态账本：跨 Agent 传接力棒，避免转发整坨聊天记录烧钱</td></tr>
+              <tr><td><strong>Handoff</strong></td><td>Multi-Agent</td><td>控制权移交：前台 Agent 分诊后把对话彻底转交给专职 Agent</td></tr>
+              <tr><td><strong>Guardrails / Harness</strong></td><td>控制论</td><td>装在模型外面的硬护栏与测试缰绳：限步数、限预算、拦高危、跑自动验证</td></tr>
+              <tr><td><strong>Trace / Span</strong></td><td>可观测性</td><td>Trace = 一次完整请求全链路；Span = 链上每个子步骤（检索/LLM/工具）的耗时与数据</td></tr>
+              <tr><td><strong>Silent Failure</strong></td><td>可观测性</td><td>静默失败：返回 HTTP 200 没报错，但悄悄调错工具或编造事实</td></tr>
+              <tr><td><strong>Golden Set</strong></td><td>评测</td><td>黄金集：50–100 条真实脱敏翻车与核心用例，改 Prompt/换模型前必跑 CI 回归</td></tr>
+              <tr><td><strong>Outcome vs Trajectory</strong></td><td>评测</td><td>结果评测只看最终对错；轨迹评测查中间选工具、参数、步数与成本是否合理</td></tr>
+              <tr><td><strong>LLM-as-a-Judge / Rubric</strong></td><td>评测</td><td>AI 裁判按 0/1 细粒度清单打分；需防位置、长度、自恋三种偏见</td></tr>
+              <tr><td><strong>Faithfulness</strong></td><td>评测</td><td>忠实度：衡量模型回答有没有超出检索/工具证据瞎编（防幻觉核心指标）</td></tr>
+              <tr><td><strong>Context Offloading</strong></td><td>上下文</td><td>把大块中间产物卸载到文件系统/外置存储，上下文里只留路径指针</td></tr>
+              <tr><td><strong>Prefill vs Decode</strong></td><td>经济学</td><td>Prefill 输入并行（算力受限）；Decode 输出逐字串行（显存带宽受限，贵 3–5 倍）</td></tr>
+              <tr><td><strong>Inference Paradox</strong></td><td>经济学</td><td>推理悖论：Token 单价大跌，但多步 Agent 上下文膨胀导致单次任务总花费反涨</td></tr>
+              <tr><td><strong>AI FinOps</strong></td><td>经济学</td><td>按部门/Agent/任务归因核算 AI 成本，核心看 Cost Per Resolved Task</td></tr>
+              <tr><td><strong>Law of Requisite Variety</strong></td><td>控制论</td><td>艾什比必要多样性定律：靠人肉盯梢必崩，必须用机器级自动化护栏吸收变化</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 7: ALL-IN-ONE 8-QUESTION QUIZ -->
+    <section class="view" id="v-quiz">
+      <div class="card">
+        <h1>全科 8 题混排快测（覆盖 ACP / Token / Multi-Agent / Evals / 铁三角）</h1>
+        <p class="lead">随时花 3 分钟刷一遍，选项等长防泄密，自动记住得分。</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <strong id="qScoreLine">已完成 0 / 8 · 正确 0</strong>
+          <button class="mini-btn" style="flex:0 0 auto;" id="qReset" type="button">重置重测</button>
+        </div>
+        <div id="qArea"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  // Theme
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeBtn');
+  if (localStorage.getItem('hub_theme') === 'dark') {
+    root.setAttribute('data-theme', 'dark');
+    themeBtn.textContent = '切换浅色';
+  }
+  themeBtn.onclick = () => {
+    const d = root.getAttribute('data-theme') === 'dark';
+    root.setAttribute('data-theme', d ? 'light' : 'dark');
+    themeBtn.textContent = d ? '切换深色' : '切换浅色';
+    localStorage.setItem('hub_theme', d ? 'light' : 'dark');
+  };
+
+  // Navigation
+  function goView(id) {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === id));
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === id));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => goView(b.dataset.view));
+
+  // Loop simulator
+  const steps = [
+    { t: '1. 打包发给 LLM', d: '大模型没有数据库权限，它只收到纯文本 JSON（系统规则 + 工具菜单 + 用户提问）。', c: '{"messages":[{"role":"user","content":"查 OD-9921 为何没发"}], "tools":["query_order"]}' },
+    { t: '2. LLM 吐出 tool_call 指令', d: 'LLM 不自己查库，而是输出一段结构化请求，拜托外层代码替它调 query_order。', c: '{"role":"assistant","tool_calls":[{"name":"query_order","args":{"order_id":"OD-9921"}}]}' },
+    { t: '3. 后端代码执行工具并写回 messages[]', d: '真正查库和权限拦截都在你服务器代码里跑，拿到结果后塞回 messages[] 进入下一轮。', c: '{"role":"tool","content":"{\\"status\\":\\"HOLD\\",\\"reason\\":\\"地址缺门牌号\\"}"}' },
+    { t: '4. 再次发 LLM 得到最终人话', d: '不再调工具时 while 循环结束；跑十几轮后 messages[] 越滚越胖就是 Context Rot 根源。', c: '{"role":"assistant","content":"订单 OD-9921 因地址缺门牌号暂挂，请补全后安排发货。"}' }
+  ];
+  function showLoop(i) {
+    document.querySelectorAll('#loopBtns .step-btn').forEach((b, idx) => b.classList.toggle('active', idx === i));
+    document.getElementById('loopOut').innerHTML = `<h4>${steps[i].t}</h4><p>${steps[i].d}</p><pre>${steps[i].c}</pre>`;
+  }
+  showLoop(0);
+  document.querySelectorAll('#loopBtns .step-btn').forEach(b => b.onclick = () => showLoop(Number(b.dataset.s)));
+
+  // Trace explorer
+  const spData = {
+    root: { t: 'Trace Root · tr_8921', d: '接口返回 HTTP 200（传统监控不报警），但用户点了差评。点下面 Span 2–4 秒查真凶。', c: '{"trace_id":"tr_8921","http_status":200,"latency_ms":4810,"cost_rmb":0.12,"feedback":"thumbs_down"}' },
+    s1: { t: 'Span 1 · Retrieval', d: '知识库召回正常：已拿到“查不到单禁止猜发货时间”的 SOP。', c: '{"top_doc":"SOP_发货异常.md","score":0.88,"latency_ms":210}' },
+    s2: { t: 'Span 2 · LLM 选工具 ⚠️', d: '隐患出现：模型擅自把单号 OD-9921 去掉横杠传成了 OD9921。', c: '{"prompt":"v1.4","tool":"query_order","args":{"order_id":"OD9921"}}' },
+    s3: { t: 'Span 3 · Tool 查订单', d: '数据库精确匹配查不到 OD9921，返回空数组（但未抛异常）。', c: '{"found":false,"records":[],"latency_ms":320,"error":null}' },
+    s4: { t: 'Span 4 · LLM 生成终答 ❌', d: '严重幻觉：查库为空却编造“预计明天发货”！立刻脱敏存入 Golden Set 回归库。', c: '{"output":"预计明天发出！","faithfulness":0.0,"verdict":"HALLUCINATION"}' }
+  };
+  function showSpan(k) {
+    document.querySelectorAll('.span-btn').forEach(b => b.classList.toggle('active', b.dataset.sp === k));
+    document.getElementById('spTitle').textContent = spData[k].t;
+    document.getElementById('spDesc').textContent = spData[k].d;
+    document.getElementById('spCode').textContent = spData[k].c;
+  }
+  showSpan('root');
+  document.querySelectorAll('.span-btn').forEach(b => b.onclick = () => showSpan(b.dataset.sp));
+
+  // Glossary search
+  document.getElementById('dictSearch').addEventListener('input', e => {
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('#dictTable tbody tr').forEach(tr => {
+      tr.style.display = tr.innerText.toLowerCase().includes(q) ? '' : 'none';
+    });
+  });
+
+  // 8-question cross-module quiz (balanced option lengths)
+  const qs = [
+    { q: '1.【ACP】需要同时搜准“商品报错码”和“口语语义相近问答”，最稳的检索组合是？', opts: ['只用纯稠密向量检索把全库文档直接塞进大模型提示词等待筛选。', '用稠密向量配稀疏 BM25 双路召回，再经融合与精排 Rerank 取前几条。', '关闭所有向量库与分词索引，改用调高模型温度参数来让模型自行猜答案。', '只用精确字符串完全匹配查库，凡是用户多打一个标点符号就直接拒答。'], a: 1, e: '稠密管语义、BM25 管专有名词与代码，混合召回再经 Rerank 精排是 RAG 标准答案。' },
+    { q: '2.【Token 合规】商业 API 官网写明“不用于训练”，为什么企业仍要签 ZDR？', opts: ['因为不训练承诺默认仍会把正文落盘存留三十至九十天用于防滥用审核。', '因为不训练承诺只针对网页版聊天生效，而商业接口默认会自动拿去微调。', '因为签署零数据留存后，服务商连请求编号和计费字数也必须当场全部销毁。', '因为只有签署零数据留存之后，企业才能把数据直接走普通个人卡完成付款。'], a: 0, e: 'No Training ≠ ZDR；ZDR 消除的是 30–90 天正文落盘，但计费与 SLA 元数据必须保留。' },
+    { q: '3.【Multi-Agent】多 Agent 之间交接上下文，哪种做法最省钱且防污染？', opts: ['把上游十轮完整原始聊天与报错日志原封不动拼接塞进下游提示词里。', '只传结构化精简状态字段与工件文件路径指针，让下游按需读取所需片段。', '让五个 Agent 在同一个开放群聊里互相自由追问，直到全部达成口头一致。', '什么信息都不传，让下游每次从头重新扫描全盘目录再猜测上游意图。'], a: 1, e: 'Typed State + 文件路径指针可大幅削减 Token 并避免 Context Rot。' },
+    { q: '4.【可观测性】为什么监控显示 HTTP 200 无报错，Agent 依然可能出线上事故？', opts: ['因为大模型网关在断网或密钥失效时永远只返回两百状态码隐藏网络故障。', '因为接口虽然正常返回了文字，但内部可能选错工具、传错参或编造事实。', '因为现代云原生网关完全不支持统计接口耗时，只能记录硬盘和内存占用。', '因为开启流式输出后，服务端就无法把请求编号和费用写入后台数据库。'], a: 1, e: '这就是静默失败（Silent Failure），必须靠 Trace → Span 黑匣子逐层排查。' },
+    { q: '5.【评测】用大模型当自动化裁判（LLM-as-a-Judge）时，怎么防三大偏见？', opts: ['让被测模型自己给自己的回答打十分制综合分，且默认字数越多得分越高。', '用零一细粒度清单打分、成对比较调换顺序测两次、并选跨厂裁判人工校准。', '完全放弃代码断言与人工抽检，把所有流量直接交给最贵模型实时复审。', '每次改完提示词只随机聊两句感觉顺眼就直接全量发版上线省去回归测试。'], a: 1, e: '防位置、长度、自恋偏见的标准三件套：换序、0/1 Rubric、跨厂裁判 + 人工校准。' },
+    { q: '6.【上下文治理】为什么必须把静态系统规则锁在前缀，把时间戳挪到尾部？', opts: ['为了让研发在审代码时能更快背下规则顺序，方便手写人工对照文档。', '为了让推理引擎命中前面静态内容的 KV Cache，直降预填充延迟与输入费。', '为了让模型在多轮对话中故意忽略用户最新输入，从而保持回答一字不差。', '为了让网关自动把包含时间戳的请求全部切进次日离线批处理队列里跑。'], a: 1, e: '前缀任意一处变动都会击穿后续 KV Cache，锁死静态前缀才能吃满 50%–90% 缓存折扣。' },
+    { q: '7.【Token 经济学】为什么输出（Decode）单价普遍比输入（Prefill）贵 3–5 倍？', opts: ['因为输入阶段在客户端就压缩成了二进制编码，服务端几乎不耗显卡算力。', '因为输出必须逐字串行生成，反复搬运权重与缓存，卡死在显存带宽瓶颈。', '因为模型输出中文前必须先翻译成英文再翻回来，计算步骤直接翻了四倍。', '因为输入文字存在普通硬盘里跑，只有输出文字才会临时占用显卡显存。'], a: 1, e: 'Prefill 并行算力受限，Decode 串行显存带宽受限，吞吐更低导致定价更贵。' },
+    { q: '8.【控制论】按艾什比“必要多样性定律”，管住高产出 Agent 的正确姿势是？', opts: ['安排更多工程师通宵逐行肉眼审阅模型写的每一行代码与每一条工具日志。', '退到元层搭建自动化测试、权限沙箱与校验闸门，用机器护栏吸收日常变化。', '把流程写成二十层死板状态机，禁止前沿模型在中间步骤做任何自主判断。', '撤掉全部测试与紧急刹车，只在提示词里加粗强调十遍请务必小心别出错。'], a: 1, e: '机器变化速度远超人眼带宽，必须建 Harness 自动化护栏吸收 90% 变化，人只管边界。' }
+  ];
+
+  let qAns = JSON.parse(localStorage.getItem('hub_quiz_v1') || '{}');
+  function drawQuiz() {
+    const area = document.getElementById('qArea');
+    area.innerHTML = '';
+    let done = 0, ok = 0;
+    qs.forEach((it, i) => {
+      const p = qAns[i];
+      if (p !== undefined) { done++; if (p === it.a) ok++; }
+      const c = document.createElement('div');
+      c.className = 'q-card';
+      c.innerHTML = `<p class="q-title">${it.q}</p>`;
+      it.opts.forEach((o, oi) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt';
+        b.textContent = `${String.fromCharCode(65+oi)}. ${o}`;
+        if (p !== undefined) {
+          b.disabled = true;
+          if (oi === it.a) b.classList.add('ok');
+          else if (oi === p) b.classList.add('bad');
+        }
+        b.onclick = () => { qAns[i] = oi; localStorage.setItem('hub_quiz_v1', JSON.stringify(qAns)); drawQuiz(); };
+        c.appendChild(b);
+      });
+      const fb = document.createElement('div');
+      fb.className = 'fb' + (p !== undefined ? ' show' : '');
+      if (p !== undefined) {
+        fb.style.borderLeftColor = p === it.a ? 'var(--accent)' : 'var(--red)';
+        fb.innerHTML = `<strong>${p === it.a ? '答对了：' : '正确答案 ' + String.fromCharCode(65+it.a) + '：'}</strong>${it.e}`;
+      }
+      c.appendChild(fb);
+      area.appendChild(c);
+    });
+    document.getElementById('qScoreLine').textContent = `已完成 ${done} / ${qs.length} · 正确 ${ok}`;
+    document.getElementById('sideQuiz').textContent = `${ok}/${qs.length}`;
+    document.getElementById('homeQuiz').textContent = `${ok} / ${qs.length}`;
+  }
+  drawQuiz();
+  document.getElementById('qReset').onclick = () => { qAns = {}; localStorage.removeItem('hub_quiz_v1'); drawQuiz(); };
+</script>
+</body>
+</html>
