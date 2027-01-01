@@ -16,8 +16,7 @@ window.HUB_DATA.pillars = {
       summary: "Prompt 工程研究“怎么把一句话写漂亮”；上下文工程研究“在有限注意力预算下，每个推理瞬间该把哪几 KB 最具信噪比的信息装进工作内存”。",
       items: [
         {
-          name: "扎根的 3 门经典母学科",
-          badge: "追根溯源",
+          name: "上下文治理扎根的 3 门母学科",
           cls: "",
           principle: "① 操作系统虚拟内存管理（把上下文窗口当 L1/RAM，把本地文件/向量库/数据库当磁盘，按需分页换入换出）；② 信息检索（IR：查准率 Precision 与查全率 Recall 的永恒权衡）；③ 认知负荷理论（无关干扰信息会指数级拉低推理准确率）。",
           analogy: "Andrej Karpathy 的著名类比：LLM 就是新一代操作系统的 CPU，上下文窗口就是极其昂贵的 RAM，而你的 Agent 框架就是管理内存调度与外设的内核（OS Kernel）。",
@@ -43,8 +42,7 @@ window.HUB_DATA.pillars = {
       hasCalculator: true,
       items: [
         {
-          name: "扎根的 3 门经典母学科",
-          badge: "成本与吞吐底座",
+          name: "Token 经济学扎根的 3 门母学科",
           cls: "amber",
           principle: "① 云原生 FinOps（可归因成本、单任务单位经济 Unit Economics、预算熔断）；② 排队论与利特尔法则（Little's Law：并发数 = 吞吐率 × 平均停留时间，解释高并发下延迟雪崩）；③ 微观边际成本与帕累托分层（80% 的简单任务不需要 10 倍贵的旗舰模型）。",
           analogy: "外卖调度算账：每单配送成本必须算清骑手时薪、绕路里程和客单价毛利——如果送一单 20 元外卖花了 18 元算力，单量越大亏得越快。",
