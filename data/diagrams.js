@@ -149,13 +149,16 @@
     <rect x="492" y="76" width="558" height="196" rx="12" fill="none" stroke="var(--dg-secondary-stroke)" stroke-dasharray="6 5" stroke-width="1.3"/>
     <text x="508" y="96" fill="var(--dg-secondary-stroke)" font-size="11.8" font-weight="700" font-family="'Noto Sans SC',sans-serif">右：HNSW 分层跳表导航（省道→省际高速→精准小巷）</text>
     <!-- Vector rays -->
-    <line x1="80" y1="246" x2="275" y2="128" stroke="var(--dg-highlight-stroke)" stroke-width="2.2" marker-end="url(#dgArrowAccent)"/>
-    <line x1="80" y1="246" x2="340" y2="156" stroke="var(--dg-secondary-stroke)" stroke-width="2.2" marker-end="url(#dgArrow)"/>
-    <line x1="80" y1="246" x2="380" y2="236" stroke="var(--dg-alert-stroke)" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#dgArrowAlert)"/>
-    <text x="200" y="156" fill="var(--dg-highlight-stroke)" font-size="11.5" font-weight="700" font-family="'Noto Sans SC',sans-serif">夹角≈8° (cos 0.99)</text>
-    <text x="290" y="122" fill="var(--dg-text)" font-size="11.5" font-weight="600" font-family="'Noto Sans SC',sans-serif">问：电脑死机</text>
-    <text x="352" y="156" fill="var(--dg-secondary-stroke)" font-size="11.5" font-weight="600" font-family="'Noto Sans SC',sans-serif">文档：系统无响应</text>
-    <text x="330" y="226" fill="var(--dg-alert-stroke)" font-size="11.2" font-family="'Noto Sans SC',sans-serif">夹角≈85° · 文档：食堂菜单</text>
+    <line x1="66" y1="248" x2="246" y2="124" stroke="var(--dg-highlight-stroke)" stroke-width="2.2" marker-end="url(#dgArrowAccent)"/>
+    <line x1="66" y1="248" x2="298" y2="160" stroke="var(--dg-secondary-stroke)" stroke-width="2.2" marker-end="url(#dgArrow)"/>
+    <line x1="66" y1="248" x2="404" y2="238" stroke="var(--dg-alert-stroke)" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#dgArrowAlert)"/>
+    <!-- Opaque label masks to guarantee zero line-through-text -->
+    <rect x="52" y="130" width="136" height="22" rx="4" fill="var(--dg-mask)"/>
+    <text x="120" y="145" text-anchor="middle" fill="var(--dg-highlight-stroke)" font-size="11.5" font-weight="700" font-family="'Noto Sans SC',sans-serif">夹角≈8° (cos 0.99)</text>
+    <text x="254" y="128" fill="var(--dg-text)" font-size="11.5" font-weight="600" font-family="'Noto Sans SC',sans-serif">问：电脑死机</text>
+    <text x="306" y="164" fill="var(--dg-secondary-stroke)" font-size="11.5" font-weight="600" font-family="'Noto Sans SC',sans-serif">文档：系统无响应</text>
+    <rect x="150" y="206" width="184" height="22" rx="4" fill="var(--dg-mask)"/>
+    <text x="242" y="221" text-anchor="middle" fill="var(--dg-alert-stroke)" font-size="11.2" font-weight="600" font-family="'Noto Sans SC',sans-serif">夹角≈85° · 文档：食堂菜单</text>
     <!-- HNSW layer arrows -->
     <line x1="650" y1="132" x2="730" y2="132" stroke="var(--dg-highlight-stroke)" stroke-width="2" marker-end="url(#dgArrowAccent)"/>
     <line x1="820" y1="158" x2="820" y2="178" stroke="var(--dg-highlight-stroke)" stroke-width="2" marker-end="url(#dgArrowAccent)"/>
@@ -433,34 +436,44 @@
 
   // 图 12：Function Calling 5步安全边界时序图（ACP 第 4 章）
   const diagramFC = svgShell(
-    "d12", "0 0 1080 404",
+    "d12", "0 0 1080 422",
     "图 12｜Function Calling & ReAct 6 步真实时序图（含红线安全边界）",
     "核心红线：大模型本身连不上你的数据库，它只吐出结构化调用 JSON，真正动手校验和执行的全是宿主机代码",
     `
-    <line x1="542" y1="74" x2="542" y2="358" stroke="var(--dg-alert-stroke)" stroke-width="1.8" stroke-dasharray="6 5"/>
-    <text x="542" y="352" text-anchor="middle" fill="var(--dg-alert-stroke)" font-size="11.5" font-weight="700" font-family="'Noto Sans SC',sans-serif">▲ 安全边界：LLM 永不触碰真实内网与密码 ▲</text>
+    <!-- 安全边界竖线与生命线（严格止于底部标签上方，且所有跨线文字均加不透明底框遮罩） -->
+    <line x1="542" y1="74" x2="542" y2="338" stroke="var(--dg-alert-stroke)" stroke-width="1.8" stroke-dasharray="6 5"/>
     <line x1="115" y1="138" x2="115" y2="334" stroke="var(--dg-arrow)" stroke-dasharray="4 4"/>
     <line x1="390" y1="138" x2="390" y2="334" stroke="var(--dg-arrow)" stroke-dasharray="4 4"/>
     <line x1="684" y1="138" x2="684" y2="334" stroke="var(--dg-arrow)" stroke-dasharray="4 4"/>
     <line x1="958" y1="138" x2="958" y2="334" stroke="var(--dg-arrow)" stroke-dasharray="4 4"/>
 
-    <line x1="115" y1="168" x2="386" y2="168" stroke="var(--dg-highlight-stroke)" stroke-width="1.8" marker-end="url(#dgArrowAccent)"/>
-    <text x="250" y="160" text-anchor="middle" fill="var(--dg-text)" font-size="11.5" font-weight="600" font-family="'Noto Sans SC',sans-serif">① 问：订单 9527 发货了吗？</text>
+    <line x1="115" y1="170" x2="386" y2="170" stroke="var(--dg-highlight-stroke)" stroke-width="1.8" marker-end="url(#dgArrowAccent)"/>
+    <rect x="160" y="147" width="180" height="19" rx="4" fill="var(--dg-mask)"/>
+    <text x="250" y="161" text-anchor="middle" fill="var(--dg-text)" font-size="11.5" font-weight="600" font-family="'Noto Sans SC',sans-serif">① 问：订单 9527 发货了吗？</text>
 
-    <line x1="390" y1="198" x2="680" y2="198" stroke="var(--dg-arrow)" stroke-width="1.8" marker-end="url(#dgArrow)"/>
-    <text x="535" y="190" text-anchor="middle" fill="var(--dg-text)" font-size="11.5" font-family="'Noto Sans SC',sans-serif">② 发送问题 + 可用工具清单 Schema</text>
+    <line x1="390" y1="200" x2="680" y2="200" stroke="var(--dg-arrow)" stroke-width="1.8" marker-end="url(#dgArrow)"/>
+    <rect x="424" y="177" width="222" height="19" rx="4" fill="var(--dg-mask)"/>
+    <text x="535" y="191" text-anchor="middle" fill="var(--dg-text)" font-size="11.5" font-family="'Noto Sans SC',sans-serif">② 发送问题 + 可用工具清单 Schema</text>
 
-    <line x1="684" y1="230" x2="394" y2="230" stroke="var(--dg-tertiary-stroke)" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#dgArrow)"/>
-    <text x="538" y="222" text-anchor="middle" fill="var(--dg-tertiary-stroke)" font-size="11.5" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC',sans-serif">③ 返回 JSON: call get_order(id="9527")</text>
+    <line x1="684" y1="232" x2="394" y2="232" stroke="var(--dg-tertiary-stroke)" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#dgArrow)"/>
+    <rect x="404" y="209" width="268" height="19" rx="4" fill="var(--dg-mask)"/>
+    <text x="538" y="223" text-anchor="middle" fill="var(--dg-tertiary-stroke)" font-size="11.5" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC',sans-serif">③ 返回 JSON: call get_order(id="9527")</text>
 
-    <line x1="390" y1="262" x2="954" y2="262" stroke="var(--dg-secondary-stroke)" stroke-width="1.8" marker-end="url(#dgArrow)"/>
-    <text x="676" y="254" text-anchor="middle" fill="var(--dg-secondary-stroke)" font-size="11.5" font-weight="700" font-family="'Noto Sans SC',sans-serif">④ 宿主机验权并真实查内部 API → 拿到物流状态</text>
+    <line x1="390" y1="264" x2="954" y2="264" stroke="var(--dg-secondary-stroke)" stroke-width="1.8" marker-end="url(#dgArrow)"/>
+    <rect x="526" y="241" width="300" height="19" rx="4" fill="var(--dg-mask)"/>
+    <text x="676" y="255" text-anchor="middle" fill="var(--dg-secondary-stroke)" font-size="11.5" font-weight="700" font-family="'Noto Sans SC',sans-serif">④ 宿主机验权并真实查内部 API → 拿到物流状态</text>
 
-    <line x1="390" y1="294" x2="680" y2="294" stroke="var(--dg-arrow)" stroke-width="1.8" marker-end="url(#dgArrow)"/>
-    <text x="538" y="286" text-anchor="middle" fill="var(--dg-text)" font-size="11.5" font-family="'Noto Sans SC',sans-serif">⑤ 回填 role="tool" 结果，请模型组织自然语言</text>
+    <line x1="390" y1="296" x2="680" y2="296" stroke="var(--dg-arrow)" stroke-width="1.8" marker-end="url(#dgArrow)"/>
+    <rect x="412" y="273" width="252" height="19" rx="4" fill="var(--dg-mask)"/>
+    <text x="538" y="287" text-anchor="middle" fill="var(--dg-text)" font-size="11.5" font-family="'Noto Sans SC',sans-serif">⑤ 回填 role="tool" 结果，请模型组织自然语言</text>
 
-    <line x1="390" y1="324" x2="119" y2="324" stroke="var(--dg-highlight-stroke)" stroke-width="1.8" marker-end="url(#dgArrowAccent)"/>
-    <text x="254" y="316" text-anchor="middle" fill="var(--dg-highlight-stroke)" font-size="11.5" font-weight="700" font-family="'Noto Sans SC',sans-serif">⑥ 回复：已由顺丰发出，预计明日送达</text>
+    <line x1="390" y1="326" x2="119" y2="326" stroke="var(--dg-highlight-stroke)" stroke-width="1.8" marker-end="url(#dgArrowAccent)"/>
+    <rect x="142" y="303" width="224" height="19" rx="4" fill="var(--dg-mask)"/>
+    <text x="254" y="317" text-anchor="middle" fill="var(--dg-highlight-stroke)" font-size="11.5" font-weight="700" font-family="'Noto Sans SC',sans-serif">⑥ 回复：已由顺丰发出，预计明日送达</text>
+
+    <!-- 底部安全边界说明独立置于竖线终点之下 -->
+    <rect x="352" y="346" width="380" height="24" rx="6" fill="var(--dg-mask)" stroke="var(--dg-alert-stroke)" stroke-width="1.1" stroke-dasharray="4 3"/>
+    <text x="542" y="362" text-anchor="middle" fill="var(--dg-alert-stroke)" font-size="11.5" font-weight="700" font-family="'Noto Sans SC',sans-serif">▲ 安全边界：LLM 永不触碰真实内网与密码 ▲</text>
     ${renderNodes([
       { x: 30,  y: 84, w: 170, h: 54, c: "primary",   lines: ["用户侧 Client", "发起自然语言请求"] },
       { x: 280, y: 84, w: 220, h: 54, c: "secondary", lines: ["宿主机应用 Orchestrator", "唯一持有权限与执行代码"] },
@@ -468,7 +481,7 @@
       { x: 866, y: 84, w: 184, h: 54, c: "accent",    lines: ["内部业务系统 / DB", "订单 / 监控 / SQL 真实库"] }
     ])}
     `,
-    372,
+    390,
     [
       { c: "primary", label: "终端用户" },
       { c: "secondary", label: "宿主机受控执行层" },

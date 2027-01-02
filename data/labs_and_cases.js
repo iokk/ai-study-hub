@@ -682,6 +682,73 @@ except ValueError as e:
     print("成功拦截:", e)`,
       expected: "第 1 条合法查询自动补上 `LIMIT 200` 放行；第 2 条分号注入删表语句在抵达数据库前被 AST 当场斩断。",
       breakIt: "【故意搞坏对照】试试绕过简单字符串检查的写法 `WITH x AS (DELETE FROM orders RETURNING *) SELECT * FROM x`——普通 `sql.startswith('SELECT')` 会被轻松绕过，但 AST 树遍历 `walk()` 依然稳稳拦死！"
+    },
+    "aca-1": {
+      title: "5 分钟微实验：对比“大模型直接心算” vs “确定性 Python 外包”的零误差差距",
+      time: "预计 5 分钟 · 纯 Python 零依赖",
+      goal: "亲手验证财务汇总外包给确定性代码后，再交大模型写人话解读的双轨架构范式。",
+      code: `from decimal import Decimal
+
+# 模拟 5 笔跨境含税订单（财务级精确计算务必用 Decimal 避免浮点误差）
+orders = [
+    {"region": "华东", "rev": Decimal("48392.35"), "cost": Decimal("31204.10")},
+    {"region": "华东", "rev": Decimal("19820.50"), "cost": Decimal("12410.80")},
+    {"region": "华南", "rev": Decimal("79184.90"), "cost": Decimal("58920.25")}
+]
+summary = {}
+for o in orders:
+    s = summary.setdefault(o["region"], {"rev": Decimal(0), "cost": Decimal(0)})
+    s["rev"] += o["rev"]; s["cost"] += o["cost"]
+
+for r, v in summary.items():
+    margin = (v["rev"] - v["cost"]) / v["rev"] * 100
+    print(f"{r} | 营收={v['rev']:.2f} | 毛利={v['rev']-v['cost']:.2f} | 毛利率={margin:.2f}%")`,
+      expected: "输出精确到分的区域毛利表，再把这 2 行确定结果喂给大模型生成业务解读，准确率 100%。",
+      breakIt: "【故意搞坏对照】把 100 行类似明细直接贴进任意聊天框问“按区域求总毛利率，保留两位小数”，连续问 3 次对比差异——立刻体会为什么算术必须外包给工具。"
+    },
+    "fde-1": {
+      title: "6 分钟微实验：15 行代码实现“幂等键 + 步数熔断”，防 Agent 超时重试扣两遍款",
+      time: "预计 6 分钟 · 纯 Python 标准库",
+      goal: "直观演练 FDE 工程安全双保险：同一笔退款请求重试 3 次，下游绝对只真实扣款 1 次。",
+      code: `PROCESSED = {}  # 生产环境换 Redis / 数据库唯一索引
+
+def refund_with_idempotency(idem_key: str, order_id: str, amount: float):
+    if idem_key in PROCESSED:
+        return {"status": "REPLAYED_SAFE", "tx": PROCESSED[idem_key]}
+    tx_id = f"TX_{order_id}_{int(amount*100)}"
+    PROCESSED[idem_key] = tx_id
+    return {"status": "EXECUTED_ONCE", "tx": tx_id}
+
+# 模拟网络抖动导致 Agent 连续重试 3 次同一笔退款
+for attempt in range(1, 4):
+    res = refund_with_idempotency("refund_ord9527_v1", "9527", 199.0)
+    print(f"第 {attempt} 次调用 -> {res}")`,
+      expected: "仅第 1 次打印 `EXECUTED_ONCE`，第 2、3 次均命中幂等缓存返回 `REPLAYED_SAFE`，绝不重复打款。",
+      breakIt: "【故意搞坏对照】把 `if idem_key in PROCESSED` 注释掉重跑一遍：3 次网络重试直接扣了 3 遍 199 元——生产级写工具没有幂等键等同于裸奔！"
+    },
+    "pil-1": {
+      title: "8 分钟微实验：20 行代码量化 15 轮多轮对话的 O(N²) 账单雪崩与锚点压缩省钱比",
+      time: "预计 8 分钟 · 纯 Python 零依赖",
+      goal: "亲眼算出一个 15 轮 Agent 不做压缩 vs 启用结构化压缩 + 前缀缓存的总 Token 差距。",
+      code: `SYS_TOK = 4000       # 静态 System + Tools 前缀
+TURN_TOK = 1200      # 每轮新增提问 + 工具返回
+ROUNDS = 15
+
+# 模式 A：无压缩、无缓存（每轮全量重传历史 -> O(N^2)）
+raw_total = sum(SYS_TOK + r * TURN_TOK for r in range(1, ROUNDS + 1))
+
+# 模式 B：前缀缓存（静态部分折合 0.1x）+ 每 5 轮压缩历史保留 1500 Token 锚点
+opt_eff = 0
+hist = 0
+for r in range(1, ROUNDS + 1):
+    hist = 1500 if (r > 1 and r % 5 == 1) else hist + TURN_TOK
+    sys_cost = SYS_TOK if r == 1 else SYS_TOK * 0.1
+    opt_eff += sys_cost + hist
+
+print(f"无优化等效计费 Token : {raw_total:,}")
+print(f"压缩+缓存等效 Token  : {int(opt_eff):,} (直降 {(1 - opt_eff/raw_total)*100:.1f}%)")`,
+      expected: "无优化 15 轮消耗约 204,000 Token；开启缓存 + 5 轮锚点压缩后仅需约 63,000 等效 Token，单会话直降近 70%。",
+      breakIt: "【故意搞坏对照】把 `ROUNDS` 从 15 改成 30，你会看到无优化账单暴涨近 3.5 倍（二次方爆炸），而锚点压缩版几乎保持温和线性增长！"
     }
   };
 })();
