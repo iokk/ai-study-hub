@@ -73,6 +73,7 @@ while step < MAX_STEPS:
         tab: "1. 单 Agent 底层循环与 3 大瓶颈",
         title: "先懂单体，再拆多体：为什么不能一个超级 Agent 干所有事？",
         summary: "不要为了炫技上 Multi-Agent！先看清单个 Agent 在复杂度升高后会撞上的 3 堵物理墙。",
+        svgKey: "agentWhileLoop",
         items: [
           {
             name: "瓶颈 1｜Context Rot（上下文腐烂与注意力稀释）",
@@ -127,6 +128,7 @@ while step < MAX_STEPS:
         tab: "3. 状态传递、协议生态与反模式",
         title: "落地深水区：State 契约传递、MCP / A2A / Skills 与常见反模式",
         summary: "把 Multi-Agent 当成分布式微服务来设计：接口靠契约，状态靠结构化 State，工具靠标准协议。",
+        svgKey: "mcpA2aStack",
         items: [
           {
             name: "核心工程原则：只传结构化 State，绝不裸传全量对话",
@@ -225,6 +227,7 @@ while step < MAX_STEPS:
         tab: "1. 可观测性底层：Trace 与 Span",
         title: "为什么传统 APM 救不了 Agent？用 Trace → Span 穿透黑盒",
         summary: "传统监控只管“进程活着没、接口 200 没、延迟多少”；AI 可观测性必须同时看清「每一步的输入、输出、检索片段、工具参数、Token 与费用」。",
+        svgKey: "traceSpanTree",
         items: [
           {
             name: "核心数据模型：Session → Trace → Span / Generation",

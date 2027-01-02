@@ -4,8 +4,8 @@ window.HUB_DATA.foundations = {
   lead: "把大模型最容易听得云里雾里的底层概念——Token、Embedding、Attention、预训练、量化显存、向量相似度、四代应用架构与多模态图像原理——全部拆成小孩都能秒懂的生活比喻和清晰流程图。",
   pills: [
     { text: "4 大零基础入门章", cls: "green" },
-    { text: "3 张核心底层流程架构图", cls: "blue" },
-    { text: "配 10 道概念科普随堂测验", cls: "purple" }
+    { text: "4 张核心底层流程架构图", cls: "blue" },
+    { text: "配概念科普随堂测验 + 微实验", cls: "purple" }
   ],
   quizCat: "基础概念科普",
   chapters: [
@@ -105,6 +105,7 @@ window.HUB_DATA.foundations = {
       tab: "3. 向量空间、相似度与数据库",
       title: "第 3 课：向量数据库到底存了什么？为什么能毫秒级从百万文档找到最像的一句？",
       summary: "彻底祛魅“向量库”：它不是什么魔法黑盒，核心就三件事——把语义变坐标、用夹角算相似度、用多层导航图跳过 99% 无关数据。",
+      svgKey: "vectorHnsw",
       items: [
         {
           name: "余弦相似度（Cosine Similarity）：为什么比夹角不比长度？",

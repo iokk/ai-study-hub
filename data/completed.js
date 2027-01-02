@@ -15,6 +15,7 @@ window.HUB_DATA.completed = {
         tab: "架构与生成机制 (1-4)",
         title: "前 4 大核心难点：MoE、数值计算外包、调优阶梯与 RAG 失效诊断",
         summary: "入门阶段最容易靠死记硬背翻车的 4 个底层原理：搞懂它们，80% 的场景选型题能直接推理出答案。",
+        svgKey: "moeRouting",
         items: [
           {
             name: "1. MoE（混合专家模型）为什么参数大却跑得快？",
@@ -59,6 +60,7 @@ window.HUB_DATA.completed = {
         tab: "训练、解码与合规 (5-8)",
         title: "后 4 大核心难点：过拟合诊断、概率解码、Skill 边界与安全合规",
         summary: "把训练调参、生成控制与企业级安全护栏变成肌肉记忆，直接对接 ACP 第 3、5、6 章高频题。",
+        svgKey: "optLadder",
         items: [
           {
             name: "5. 微调过拟合（Overfitting）的典型症状与止损",
@@ -114,14 +116,16 @@ window.HUB_DATA.completed = {
     pills: [
       { text: "10 条一线工程铁律", cls: "green" },
       { text: "涵盖规格 / 验证 / 隔离 / 安全 / 复利", cls: "blue" },
-      { text: "可直接套用于项目 Checklist", cls: "purple" }
+      { text: "配实战案例与专项题库", cls: "purple" }
     ],
+    quizCat: "FDE 交付法则",
     chapters: [
       {
         id: "fde-1",
         tab: "法则 1-5：规格、拆解与验证",
         title: "前半场：先把边界与验收标准钉死，再让 Agent 动手",
         summary: "绝大多数 Agent 返工，根源都在“需求没写清、颗粒度太大、没定义什么是对的”。",
+        svgKey: "fdeLoop",
         items: [
           {
             name: "法则 01｜先写验收标准（Done When），再启动执行",

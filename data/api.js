@@ -14,47 +14,7 @@ window.HUB_DATA.api = {
       tab: "1. 推理物理层与核心延迟指标",
       title: "剥开推理引擎：为什么 Prefill 吃算力、Decode 吃显存带宽？",
       summary: "不懂 Prefill 与 Decode 的物理差异，就永远看不懂为什么长输入卡首字（TTFT）、大并发卡吐字速度（TPOT），也不知道钱到底花在哪。",
-      svg: `<svg viewBox="0 0 960 225" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <marker id="apiAr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M0,1 L10,5 L0,9 Z" fill="#64748b"/>
-          </marker>
-        </defs>
-        <text x="16" y="24" fill="currentColor" font-size="14" font-weight="800">一次 LLM API 请求的两段物理生命（奶奶都能懂的厨房比喻）</text>
-
-        <rect x="16" y="46" width="210" height="118" rx="10" fill="rgba(37,99,235,0.10)" stroke="#2563eb" stroke-width="1.5"/>
-        <text x="121" y="72" text-anchor="middle" fill="currentColor" font-size="13.5" font-weight="700">阶段 A：Prefill（预填充）</text>
-        <text x="121" y="94" text-anchor="middle" fill="#64748b" font-size="11.5">并行读完整篇 Prompt</text>
-        <text x="121" y="114" text-anchor="middle" fill="#2563eb" font-size="11.5" font-weight="700">瓶颈：GPU 算力 (Compute-Bound)</text>
-        <text x="121" y="135" text-anchor="middle" fill="#64748b" font-size="11">决定指标：TTFT 首字延迟</text>
-        <text x="121" y="152" text-anchor="middle" fill="#64748b" font-size="10.5">比喻：厨师一口气看完长订单备好菜</text>
-        <line x1="226" y1="105" x2="262" y2="105" stroke="#64748b" stroke-width="1.6" marker-end="url(#apiAr)"/>
-
-        <rect x="266" y="46" width="196" height="118" rx="10" fill="rgba(124,58,237,0.10)" stroke="#7c3aed" stroke-width="1.5"/>
-        <text x="364" y="72" text-anchor="middle" fill="currentColor" font-size="13.5" font-weight="700">产物：KV Cache 显存</text>
-        <text x="364" y="94" text-anchor="middle" fill="#64748b" font-size="11.5">把读过的记忆存进 HBM 显存</text>
-        <text x="364" y="114" text-anchor="middle" fill="#7c3aed" font-size="11.5" font-weight="700">可复用：Prefix Caching</text>
-        <text x="364" y="135" text-anchor="middle" fill="#64748b" font-size="11">PagedAttention 消除显存碎片</text>
-        <text x="364" y="152" text-anchor="middle" fill="#64748b" font-size="10.5">比喻：切好的配菜放保温盒随取</text>
-        <line x1="462" y1="105" x2="498" y2="105" stroke="#64748b" stroke-width="1.6" marker-end="url(#apiAr)"/>
-
-        <rect x="502" y="46" width="224" height="118" rx="10" fill="rgba(180,83,9,0.10)" stroke="#d97706" stroke-width="1.5"/>
-        <text x="614" y="72" text-anchor="middle" fill="currentColor" font-size="13.5" font-weight="700">阶段 B：Decode（逐字解码）</text>
-        <text x="614" y="94" text-anchor="middle" fill="#64748b" font-size="11.5">串行 1 个 Token 接 1 个吐出</text>
-        <text x="614" y="114" text-anchor="middle" fill="#d97706" font-size="11.5" font-weight="700">瓶颈：显存带宽 (Memory-Bound)</text>
-        <text x="614" y="135" text-anchor="middle" fill="#64748b" font-size="11">决定指标：TPOT / ITL 吐字速度</text>
-        <text x="614" y="152" text-anchor="middle" fill="#64748b" font-size="10.5">比喻：服务员每次只能端一盘走走廊</text>
-        <line x1="726" y1="105" x2="762" y2="105" stroke="#64748b" stroke-width="1.6" marker-end="url(#apiAr)"/>
-
-        <rect x="766" y="46" width="178" height="118" rx="10" fill="rgba(5,150,105,0.10)" stroke="#059669" stroke-width="1.5"/>
-        <text x="855" y="72" text-anchor="middle" fill="currentColor" font-size="13.5" font-weight="700">最终用户体感</text>
-        <text x="855" y="96" text-anchor="middle" fill="#059669" font-size="12" font-weight="700">E2E = TTFT + N × TPOT</text>
-        <text x="855" y="118" text-anchor="middle" fill="#64748b" font-size="11">总成本：Output 单价通常</text>
-        <text x="855" y="136" text-anchor="middle" fill="#64748b" font-size="11">比 Input 贵 3~5 倍</text>
-        <text x="855" y="152" text-anchor="middle" fill="#64748b" font-size="10.5">（因为 Decode 极度浪费算力）</text>
-
-        <text x="16" y="198" fill="#64748b" font-size="11.5">核心洞察：Output Token 之所以比 Input 贵 3–5 倍，正是因为 Prefill 能一次并行跑满 GPU 算力，而 Decode 每吐一个字都要把整套权重从显存搬一遍。</text>
-      </svg>`,
+      svgKey: "prefillDecode",
       items: [
         {
           name: "Prefill（预填充） vs Decode（逐字解码）",
@@ -81,6 +41,7 @@ window.HUB_DATA.api = {
       tab: "2. KV Cache、前缀缓存与推理引擎",
       title: "现代推理引擎核心黑科技：PagedAttention、Prefix Caching 与 PD 分离",
       summary: "理解 vLLM 与 SGLang 如何把同一张 GPU 的吞吐拉高 5–10 倍，以及你在写 Prompt 时怎样才能吃到 50%–90% 的缓存折扣。",
+      svgKey: "kvPagedPrefix",
       items: [
         {
           name: "PagedAttention（vLLM 革命性显存管理）",

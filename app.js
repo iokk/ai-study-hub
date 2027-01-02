@@ -1,8 +1,8 @@
 (function () {
-  const STORAGE_KEY = "ai_study_hub_v5_state";
+  const STORAGE_KEY = "ai_study_hub_v6_state";
   const DEFAULT_STATE = {
     theme: "light",
-    deepMode: false, // 默认开启极简模式：只露「一句话 + 例子」，原理/避坑/表格/刷题默认折叠
+    deepMode: false, // 默认极简由浅入深模式：只露「一句话 + 例子」，原理/案例/微实验/表格/刷题默认折叠
     tab: "overview",
     subtabs: {},
     doneChapters: { "aca-1": true, "aca-2": true, "fde-1": true, "fde-2": true },
@@ -13,6 +13,7 @@
     quizOnlyWrong: false,
     resMod: "全部",
     resQuery: "",
+    diagMod: "全部",
     simStep: 0,
     traceIdx: 2
   };
@@ -51,7 +52,8 @@
       ...D.api.chapters.map(c => ({ id: c.id, mod: "02 大模型 API 架构", tab: "api", title: c.tab })),
       ...D.agents.multiAgent.chapters.map(c => ({ id: c.id, mod: "03 Multi-Agent 原理", tab: "multi-agent", title: c.tab })),
       ...D.agents.evals.chapters.map(c => ({ id: c.id, mod: "04 评测与可观测性", tab: "evals", title: c.tab })),
-      ...D.pillars.chapters.map(c => ({ id: c.id, mod: "05 铁三角母学科", tab: "pillars", title: c.tab }))
+      ...D.pillars.chapters.map(c => ({ id: c.id, mod: "05 铁三角母学科", tab: "pillars", title: c.tab })),
+      ...D.enterprise.chapters.map(c => ({ id: c.id, mod: "06 企业 AI 实战工坊", tab: "enterprise", title: c.tab }))
     ];
   }
 
@@ -61,18 +63,25 @@
     const pct = Math.round((doneCount / all.length) * 100);
     const quizTotal = window.HUB_DATA.tools.quiz.length;
     const quizCorrect = window.HUB_DATA.tools.quiz.filter(q => state.quizAnswers[q.id] === q.ans).length;
+    const diagTotal = window.HUB_DATA.diagrams.gallery.length;
+    const glossTotal = window.HUB_DATA.tools.glossary.length;
+    const resTotal = window.HUB_DATA.tools.extraResources.length;
 
     const elProg = document.getElementById("navProgBadge");
+    const elDiag = document.getElementById("navDiagramCount");
     const elQuiz = document.getElementById("navQuizBadge");
     const elGloss = document.getElementById("navGlossCount");
+    const elQuick = document.getElementById("quickSearchBtn");
     const elRes = document.getElementById("navResCount");
     const elFoot = document.getElementById("sidebarProgText");
     const elBar = document.getElementById("sidebarProgBar");
 
     if (elProg) elProg.textContent = pct + "%";
+    if (elDiag) elDiag.textContent = diagTotal + "张SVG";
     if (elQuiz) elQuiz.textContent = quizCorrect + "/" + quizTotal;
-    if (elGloss) elGloss.textContent = window.HUB_DATA.tools.glossary.length + "词";
-    if (elRes) elRes.textContent = window.HUB_DATA.tools.extraResources.length + "份";
+    if (elGloss) elGloss.textContent = glossTotal + "词";
+    if (elQuick) elQuick.textContent = glossTotal + "词秒搜";
+    if (elRes) elRes.textContent = resTotal + "份";
     if (elFoot) elFoot.textContent = doneCount + " / " + all.length + " 章";
     if (elBar) elBar.style.width = pct + "%";
 
@@ -95,8 +104,8 @@
       <div class="mode-bar ${state.deepMode ? 'deep' : ''}">
         <div>
           ${state.deepMode
-            ? '<strong>🔬 当前：深度全展开模式</strong>（同时显示底层原理、高频踩坑与实战口诀）'
-            : '<strong>🌱 当前：极简由浅入深模式</strong>（每张卡先看「一句话 + 例子」，想深挖再点开）'}
+            ? '<strong>🔬 当前：深度全展开模式</strong>（同时展开底层原理、工程案例、动手微实验与随堂测验）'
+            : '<strong>🌱 当前：极简由浅入深模式</strong>（每张卡先看「一句话 + 例子」，案例/实验/原理按需点开）'}
         </div>
         <button class="mode-switch-btn" id="toggleDepthBtn">
           ${state.deepMode ? '切回极简模式 🌱' : '一键展开全部深度解析 🔬'}
@@ -105,7 +114,6 @@
     `;
   }
 
-  // 每章开头：先把本章高频英文缩写与专业名词讲透（全称 + 为什么简写 + 简记词 + 一句话）
   function renderChapterVocab(chapterId) {
     const vocab = (window.HUB_DATA.plainMap && window.HUB_DATA.plainMap.chapterVocab && window.HUB_DATA.plainMap.chapterVocab[chapterId]) || [];
     if (!vocab.length) return "";
@@ -161,7 +169,6 @@
     `;
   }
 
-  // 由浅入深渐进卡片：默认只露「💡 一句话 + 🍎 举个例子」，底层原理/踩坑/口诀折叠按需点开
   function renderConceptCards(items) {
     if (!items || !items.length) return "";
     const map = (window.HUB_DATA.plainMap && window.HUB_DATA.plainMap.cards) || {};
@@ -188,6 +195,64 @@
         </div>
       `;
     }).join("")}</div>`;
+  }
+
+  function renderCaseDrawer(chapterId) {
+    const c = window.HUB_DATA.chapterCases && window.HUB_DATA.chapterCases[chapterId];
+    if (!c) return "";
+    return `
+      <details class="section-drawer" style="margin-top:14px;" ${state.deepMode ? "open" : ""}>
+        <summary>
+          <span>🏗️ 真实工程案例拆解：${esc(c.title)}</span>
+          <span class="c-badge">${esc(c.tag || "实战复盘")}</span>
+        </summary>
+        <div class="case-body">
+          ${c.metrics && c.metrics.length ? `
+            <div class="case-metrics">
+              ${c.metrics.map(m => `
+                <div class="metric-chip">
+                  <div class="m-label">${esc(m.k)}</div>
+                  <div class="m-vals">
+                    <span class="m-before">${esc(m.before)}</span>
+                    <span>→</span>
+                    <span class="m-after">${esc(m.after)}</span>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+          <p class="case-scenario"><strong>故障现场：</strong>${esc(c.scenario)}</p>
+          <ol class="case-steps">
+            ${c.steps.map(s => `<li>${esc(s)}</li>`).join("")}
+          </ol>
+          <div class="case-takeaway"><strong>💡 架构师复盘 takeaway：</strong>${esc(c.takeaway)}</div>
+        </div>
+      </details>
+    `;
+  }
+
+  function renderLabDrawer(chapterId) {
+    const lab = window.HUB_DATA.chapterLabs && window.HUB_DATA.chapterLabs[chapterId];
+    if (!lab) return "";
+    return `
+      <details class="section-drawer" style="margin-top:14px;" ${state.deepMode ? "open" : ""}>
+        <summary>
+          <span>🧪 动手微实验：${esc(lab.title)}</span>
+          <span class="c-badge">${esc(lab.time)}</span>
+        </summary>
+        <div class="lab-body">
+          <div class="lab-meta-row">
+            <p class="lab-goal"><strong>实验目标：</strong>${esc(lab.goal)}</p>
+            <button class="copy-btn" data-copy-lab="${esc(chapterId)}">复制实验代码</button>
+          </div>
+          <div class="code-wrap">
+            <pre class="code-block" id="lab-code-${esc(chapterId)}">${esc(lab.code)}</pre>
+          </div>
+          <div class="lab-expected"><strong>✅ 预期观察结果：</strong>${esc(lab.expected)}</div>
+          <div class="break-it-box"><strong>💥 ${esc(lab.breakIt)}</strong></div>
+        </div>
+      </details>
+    `;
   }
 
   function renderHero(mod) {
@@ -385,7 +450,10 @@
 
         ${diagramSvg ? `
           ${diagramGuide ? `<div class="diagram-tldr"><strong>🗺️ ${esc(diagramGuide)}</strong></div>` : ""}
-          <div class="svg-box">${diagramSvg}</div>
+          <div class="svg-box" data-zoom-svg="${esc(ch.svgKey || '')}" data-zoom-title="${esc(ch.title)}">
+            <span class="svg-zoom-hint">点击放大 ⤢</span>
+            ${diagramSvg}
+          </div>
         ` : ""}
 
         ${modKey === "multi-agent" && ch.id === "ma-1" ? renderWhileSim(mod.simSteps) : ""}
@@ -393,6 +461,9 @@
         ${ch.hasCalculator ? renderCalculator() : ""}
 
         ${renderConceptCards(ch.items)}
+
+        ${renderCaseDrawer(ch.id)}
+        ${renderLabDrawer(ch.id)}
 
         ${ch.code ? `
           <details class="section-drawer" style="margin-top:14px;" ${state.deepMode ? "open" : ""}>
@@ -439,28 +510,32 @@
     const pct = Math.round((done / all.length) * 100);
     const quizTotal = window.HUB_DATA.tools.quiz.length;
     const quizRight = window.HUB_DATA.tools.quiz.filter(q => state.quizAnswers[q.id] === q.ans).length;
+    const diagTotal = window.HUB_DATA.diagrams.gallery.length;
+    const caseTotal = Object.keys(window.HUB_DATA.chapterCases || {}).length;
+    const labTotal = Object.keys(window.HUB_DATA.chapterLabs || {}).length;
 
     const moduleRows = [
-      { tab: "foundations", stage: "第 1 步 · 必看", cls: "done", name: "00 基础概念科普馆", desc: "先搞懂 Token、向量、注意力、显存量化与五级演进" },
-      { tab: "acp", stage: "第 2 步 · 重点", cls: "hot", name: "01 阿里云 ACP 全套精讲", desc: "难词急救 + RRF/BM25/RAG + 微调蒸馏 + PAI 三剑客" },
-      { tab: "api", stage: "第 3 步 · 进阶", cls: "prog", name: "02 大模型 API 架构与合规", desc: "读题/吐字耗时原理、前缀缓存省钱与企业 AI 网关" },
-      { tab: "multi-agent", stage: "第 4 步 · 进阶", cls: "prog", name: "03 Multi-Agent 协作原理", desc: "While 循环模拟器 + 5 大编排模式 + MCP / A2A" },
-      { tab: "evals", stage: "第 5 步 · 进阶", cls: "prog", name: "04 Agent 评测与可观测性", desc: "Trace 翻车排障模拟 + 三层评测金字塔 + 闭环" },
-      { tab: "pillars", stage: "第 6 步 · 拔高", cls: "info", name: "05 铁三角母学科与书单", desc: "上下文治理、Token 算账器、控制论与 3 本经典书" },
-      { tab: "aca", stage: "已沉淀经验", cls: "done", name: "ACA 8 大核心难点经验库", desc: "MoE、数值计算外包、调优阶梯与过拟合错题经验" },
-      { tab: "fde", stage: "已沉淀经验", cls: "done", name: "FDE 交付与 Agent 10 法则", desc: "验收先行、原子拆解、事实核验与高危护栏铁律" }
+      { tab: "foundations", stage: "第 1 步 · 必看", cls: "done", name: "00 基础概念科普馆", desc: "4 张图 + 3 个微实验：吃透 Token、向量/HNSW、注意力、量化与五级演进" },
+      { tab: "acp", stage: "第 2 步 · 重点", cls: "hot", name: "01 阿里云 ACP 全套精讲", desc: "7 张架构图 + 真实 RAG/蒸馏案例：打穿 V2.1 六大考纲与 PAI 三剑客" },
+      { tab: "api", stage: "第 3 步 · 进阶", cls: "prog", name: "02 大模型 API 架构与合规", desc: "Prefill/Decode 物理瓶颈、PagedAttention/前缀缓存省钱与企业网关" },
+      { tab: "multi-agent", stage: "第 4 步 · 进阶", cls: "prog", name: "03 Multi-Agent 协作原理", desc: "While 模拟器 + 25 行手写 Agent 实验 + 5 大编排模式 + MCP/Skills/A2A" },
+      { tab: "evals", stage: "第 5 步 · 进阶", cls: "prog", name: "04 Agent 评测与可观测性", desc: "Trace 排障模拟 + Promptfoo CI 微实验 + 三层评测金字塔" },
+      { tab: "pillars", stage: "第 6 步 · 拔高", cls: "info", name: "05 铁三角母学科与书单", desc: "上下文 4 刀、Token 算账器与 FinOps 账本、控制论 Harness 护栏" },
+      { tab: "enterprise", stage: "第 7 步 · 100x实战", cls: "hot", name: "06 企业 AI 方案落地工坊", desc: "Docling/MinerU 清洗、Text-to-SQL 语义层/RLS、PoC 量化验收与 10 类架构决策表" },
+      { tab: "aca", stage: "已沉淀经验", cls: "done", name: "ACA 8 大核心难点经验库", desc: "MoE 稀疏路由图、数值计算外包、调优 4 级阶梯与过拟合止损" },
+      { tab: "fde", stage: "已沉淀经验", cls: "done", name: "FDE 交付与 Agent 10 法则", desc: "验收先行、原子拆解、双轨隔离、事实核验与高危护栏（配 10 题专项测验）" }
     ];
 
     return `
       <section class="hero">
-        <div class="eyebrow">AI ENGINEERING HUB · 由浅入深零压感阅读</div>
-        <h2>别被专业词吓到：先看一句话 + 例子秒懂，再按需点开深挖</h2>
-        <p class="lead">每一章开头都先帮你把 <strong>RRF、BM25、TTFT、LoRA</strong> 这类英文缩写拆成大白话和简记词；正文默认只露最简人话和生活例子，想看底层原理再点开。</p>
+        <div class="eyebrow">AI ENGINEERING HUB · v6 100x 知识密度与由浅入深版</div>
+        <h2>先看一句话 + 例子秒懂，再按需下钻 27 张架构图、工程案例与动手微实验</h2>
+        <p class="lead">每章开头自带 <strong>30 秒先认词</strong>，正文默认零压感单列排布；想冲 100 倍工程深度，随时点开「真实案例前后对比」「可复制动手微实验（含故意搞坏对照）」和 <strong>${quizTotal} 题反泄露题库</strong>。</p>
         <div class="hero-meta">
           <button class="mini-btn primary" data-jump="foundations">零基础起步：00 概念科普馆 →</button>
-          <button class="mini-btn" data-jump="acp">重点攻坚：01 阿里云 ACP 精讲</button>
-          <button class="mini-btn" data-jump="diagrams">看 8 张白话流程图</button>
-          <button class="mini-btn" data-jump="quiz">刷 50 题测验</button>
+          <button class="mini-btn" data-jump="enterprise">100x 实战：06 企业方案工坊</button>
+          <button class="mini-btn" data-jump="diagrams">看全套 ${diagTotal} 张架构图</button>
+          <button class="mini-btn" data-jump="quiz">刷 ${quizTotal} 题全科题库</button>
         </div>
       </section>
 
@@ -475,28 +550,28 @@
         <div class="kpi">
           <div class="k-label">实战题库战绩</div>
           <div class="k-val">${quizRight} / ${quizTotal}</div>
-          <div class="k-sub">每模块内置 3 题随堂测</div>
+          <div class="k-sub">覆盖全部 9 大模块 · 长度均衡</div>
         </div>
         <div class="kpi">
-          <div class="k-label">核心架构流程图</div>
-          <div class="k-val">${window.HUB_DATA.diagrams.gallery.length} 张</div>
-          <div class="k-sub">每张附「3 秒看懂」导读</div>
+          <div class="k-label">SVG 架构图 / 案例 / 实验</div>
+          <div class="k-val">${diagTotal}图 · ${caseTotal}案 · ${labTotal}实验</div>
+          <div class="k-sub">浅深双主题 · 点击任意图放大</div>
         </div>
         <div class="kpi">
-          <div class="k-label">缩写词典 / 资料</div>
+          <div class="k-label">术语词典 / 精选资料</div>
           <div class="k-val">${window.HUB_DATA.tools.glossary.length}词 · ${window.HUB_DATA.tools.extraResources.length}份</div>
-          <div class="k-sub">每章开头自带先认词卡片</div>
+          <div class="k-sub">33 章全配开篇先认词卡</div>
         </div>
       </section>
 
       <section class="card">
         <div class="card-head">
-          <h3>由浅入深推荐阅读顺序（点任意一行直接开始）</h3>
-          <span class="pill green">单列大留白 · 每次只读 1 小章</span>
+          <h3>由浅入深 9 大模块推荐阅读路径（点任意一行直接开始）</h3>
+          <span class="pill green">单列大留白 · 每次只啃 1 小章</span>
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>顺序</th><th>学习模块</th><th>这一块解决什么困惑</th><th>进入</th></tr></thead>
+            <thead><tr><th>顺序</th><th>学习模块</th><th>这一块解决什么工程困惑</th><th>进入</th></tr></thead>
             <tbody>
               ${moduleRows.map(r => `<tr>
                 <td><span class="tag ${r.cls}">${esc(r.stage)}</span></td>
@@ -514,24 +589,35 @@
   function renderDiagramsPage() {
     const items = window.HUB_DATA.diagrams.gallery;
     const guides = (window.HUB_DATA.plainMap && window.HUB_DATA.plainMap.diagrams) || {};
-    const keyList = ["llmPipeline","trainingStages","appEvolution","finetuneCompare","functionCallingSeq","gatewayInference","agentPatterns","eddLoop"];
+    const mods = ["全部", ...Array.from(new Set(items.map(g => g.mod)))];
+    const filtered = items.filter(g => state.diagMod === "全部" || g.mod === state.diagMod);
+
     return `
       <section class="hero">
-        <div class="eyebrow">VISUAL FLOW GALLERY · 看图秒懂架构</div>
-        <h2>8 张核心流程图画廊（每张先看 1 句白话导读，再看图）</h2>
-        <p class="lead">如果文字看着累，直接在这里 5 分钟扫完 8 张图，就能把大模型到生产 Agent 的全貌串成一条线。</p>
+        <div class="eyebrow">VISUAL ARCHITECTURE GALLERY · 27 张全栈双主题 SVG</div>
+        <h2>${items.length} 张核心架构与流程图谱画廊（支持按模块筛选 + 点击放大）</h2>
+        <p class="lead">覆盖从 Transformer 底层、RAG 混合检索、PAI 部署、KV Cache 显存分页、Multi-Agent 协议栈到 Text-to-SQL 与 PoC 验收的全链路视觉心智图。</p>
       </section>
-      ${items.map((g, idx) => `
+      <section class="card">
+        <div class="filter-bar">
+          ${mods.map(m => `<button class="chip ${state.diagMod === m ? 'active' : ''}" data-diag-mod="${esc(m)}">${esc(m)}</button>`).join("")}
+        </div>
+        <div style="font-size:12.5px;color:var(--text-3);">当前展示 <strong>${filtered.length}</strong> / ${items.length} 张架构图（点击任意图可全屏高清放大预览）</div>
+      </section>
+      ${filtered.map(g => `
         <section class="card">
           <div class="card-head">
             <div>
               <span class="c-badge" style="margin-bottom:6px;display:inline-block;">${esc(g.mod)}</span>
               <h3>${esc(g.title)}</h3>
             </div>
-            <button class="mini-btn" data-jump="${esc(g.tab)}">去读文字精讲 →</button>
+            <button class="mini-btn" data-jump="${esc(g.tab)}">去读精讲与微实验 →</button>
           </div>
-          ${guides[keyList[idx]] ? `<div class="diagram-tldr"><strong>🗺️ ${esc(guides[keyList[idx]])}</strong></div>` : ""}
-          <div class="svg-box">${g.svg}</div>
+          ${guides[g.key] ? `<div class="diagram-tldr"><strong>🗺️ ${esc(guides[g.key])}</strong></div>` : ""}
+          <div class="svg-box" data-zoom-svg="${esc(g.key)}" data-zoom-title="${esc(g.title)}">
+            <span class="svg-zoom-hint">点击放大 ⤢</span>
+            ${g.svg}
+          </div>
         </section>
       `).join("")}
     `;
@@ -549,13 +635,13 @@
 
     return `
       <section class="hero">
-        <div class="eyebrow">CURATED LEARNING RESOURCES · 全网高质量资料</div>
-        <h2>互联网精选学习资料库（${all.length} 份一手官方文档、开源教程与书单）</h2>
-        <p class="lead">按模块点选过滤，直达动画图解、阿里云 ACP 官方开源仓库、Anthropic/OpenAI 工程指南与开源框架文档。</p>
+        <div class="eyebrow">CURATED LEARNING RESOURCES · 全网一手权威资料</div>
+        <h2>互联网精选学习资料库（${all.length} 份官方文档、开源框架与工程报告）</h2>
+        <p class="lead">按模块点选或关键词检索，直达 Docling/MinerU、阿里云 ACP 官方开源仓、Anthropic/OpenAI 工程指南与开源评测工具文档。</p>
       </section>
       <section class="card">
         <div class="filter-bar">
-          <input class="search-input" id="resSearchInput" placeholder="搜索：3Blue1Brown、ACP、RAG、vLLM、Anthropic..." value="${esc(state.resQuery)}" />
+          <input class="search-input" id="resSearchInput" placeholder="搜索：Docling、Text-to-SQL、ACP、vLLM、Anthropic、Langfuse..." value="${esc(state.resQuery)}" />
         </div>
         <div class="filter-bar">
           ${mods.map(m => `<button class="chip ${state.resMod === m ? 'active' : ''}" data-res-mod="${esc(m)}">${esc(m)}</button>`).join("")}
@@ -579,12 +665,12 @@
     return `
       <section class="hero">
         <div class="eyebrow">INSTANT ETYMOLOGY GLOSSARY · 遇到陌生词秒查</div>
-        <h2>${all.length} 个核心缩写与名词词源秒搜字典</h2>
-        <p class="lead">看到不认识的英文缩写（如 RRF、BM25、HNSW、DSW、TTFT），直接输进去 1 秒看懂全称和人话。</p>
+        <h2>${all.length} 个核心缩写与工程名词词源秒搜字典</h2>
+        <p class="lead">看到不认识的英文缩写（如 RRF、BM25、HNSW、Docling、RLS、TTFT、RLVR、pass^k），输进去 1 秒看懂全称、人话与考场/实战信号。</p>
       </section>
       <section class="card">
         <div class="filter-bar">
-          <input class="search-input" id="glossSearchInput" placeholder="输缩写秒查：RRF、BM25、HNSW、QLoRA、DSW、TTFT、MCP..." value="${esc(state.glossQuery)}" />
+          <input class="search-input" id="glossSearchInput" placeholder="输缩写秒查：RRF、BM25、Docling、RLS、QLoRA、TTFT、MCP、pass^k..." value="${esc(state.glossQuery)}" />
         </div>
         <div class="filter-bar">
           ${cats.map(c => `<button class="chip ${state.glossCat === c ? 'active' : ''}" data-gloss-cat="${esc(c)}">${esc(c)}</button>`).join("")}
@@ -623,9 +709,9 @@
 
     return `
       <section class="hero">
-        <div class="eyebrow">ACTIVE RECALL QUIZ · 边刷边记</div>
-        <h2>全科分层实战题库（共 ${all.length} 题 · 支持只看错题）</h2>
-        <p class="lead">建议学完哪一章，就点对应分类标签刷那几道题，选完立刻看人话解析。</p>
+        <div class="eyebrow">ACTIVE RECALL QUIZ · 反泄露均衡题库</div>
+        <h2>全科分层实战题库（共 ${all.length} 题 · 覆盖全部 9 大模块）</h2>
+        <p class="lead">严格平衡每题 4 个选项长度与答案分布，告别“看最长选答案”。建议学完哪一模块就筛选对应标签刷题，错题支持一键复盘。</p>
         <div class="hero-meta">
           <span class="pill green">已答对：${totalCorrect} / ${all.length}</span>
           <span class="pill blue">已作答：${totalAnswered} 题</span>
@@ -643,6 +729,55 @@
 
       ${filtered.length === 0 ? `<div class="card"><p style="margin:0;color:var(--text-2);">当前筛选下没有题目。</p></div>` : filtered.map((item, idx) => renderQuizItem(item, `第 ${idx + 1} / ${filtered.length} 题`)).join("")}
     `;
+  }
+
+  function openLightbox(svgKey, title) {
+    const lb = document.getElementById("svgLightbox");
+    const body = document.getElementById("lightboxBody");
+    const titleEl = document.getElementById("lightboxTitle");
+    if (!lb || !body) return;
+    const svgHtml = (svgKey && window.HUB_DATA.diagrams[svgKey]) || "";
+    if (!svgHtml) return;
+    // 替换灯箱内 defs ID 加后缀避免与主页面同屏 ID 冲突
+    const uniqueSvg = svgHtml
+      .replace(/id="(dg[A-Za-z0-9_]+)"/g, 'id="$1_lb"')
+      .replace(/url\(#(dg[A-Za-z0-9_]+)\)/g, 'url(#$1_lb)');
+    if (titleEl) titleEl.textContent = title || "架构图放大预览";
+    body.innerHTML = uniqueSvg;
+    lb.hidden = false;
+  }
+
+  function closeLightbox() {
+    const lb = document.getElementById("svgLightbox");
+    if (lb) lb.hidden = true;
+  }
+
+  function copyText(text, btn) {
+    function markCopied() {
+      const orig = btn.textContent;
+      btn.textContent = "已复制 ✓";
+      btn.classList.add("copied");
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.classList.remove("copied");
+      }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(markCopied).catch(() => fallbackCopy(text, markCopied));
+    } else {
+      fallbackCopy(text, markCopied);
+    }
+  }
+
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); cb(); } catch (e) {}
+    document.body.removeChild(ta);
   }
 
   function render() {
@@ -683,6 +818,7 @@
     else if (state.tab === "multi-agent") html = renderCourseModule("multi-agent", D.agents.multiAgent);
     else if (state.tab === "evals") html = renderCourseModule("evals", D.agents.evals);
     else if (state.tab === "pillars") html = renderCourseModule("pillars", D.pillars);
+    else if (state.tab === "enterprise") html = renderCourseModule("enterprise", D.enterprise);
 
     root.innerHTML = html;
     updateGlobalBadges();
@@ -750,6 +886,24 @@
         render();
       });
     });
+    document.querySelectorAll("[data-diag-mod]").forEach(el => {
+      el.addEventListener("click", () => {
+        state.diagMod = el.dataset.diagMod;
+        render();
+      });
+    });
+    document.querySelectorAll("[data-zoom-svg]").forEach(el => {
+      el.addEventListener("click", () => {
+        if (el.dataset.zoomSvg) openLightbox(el.dataset.zoomSvg, el.dataset.zoomTitle);
+      });
+    });
+    document.querySelectorAll("[data-copy-lab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const lab = window.HUB_DATA.chapterLabs && window.HUB_DATA.chapterLabs[btn.dataset.copyLab];
+        if (lab) copyText(lab.code, btn);
+      });
+    });
+
     bindCalculator();
 
     const resInput = document.getElementById("resSearchInput");
@@ -847,6 +1001,12 @@
     applyTheme();
     render();
   });
+
+  const lbClose = document.getElementById("lightboxCloseBtn");
+  const lb = document.getElementById("svgLightbox");
+  if (lbClose) lbClose.addEventListener("click", closeLightbox);
+  if (lb) lb.addEventListener("click", e => { if (e.target === lb) closeLightbox(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
 
   applyTheme();
   render();

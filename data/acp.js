@@ -22,44 +22,7 @@ window.HUB_DATA.acp = {
       tab: "第 0 课｜难词与缩写急救",
       title: "第 0 课：不死背英文缩写——6 组最易卡壳的核心词源与直觉图解",
       summary: "先把「稠密/稀疏」「BM25」「Top-K/Top-P」「DSW/DLC/EAS/DAS」「LoRA/QLoRA」「RRF/Rerank」变成一眼能看懂的生活画面，后面 6 章一路畅通。",
-      svg: `<svg viewBox="0 0 960 210" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <marker id="acpAr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M0,1 L10,5 L0,9 Z" fill="#64748b"/>
-          </marker>
-        </defs>
-        <text x="18" y="28" fill="currentColor" font-size="14" font-weight="800">ACP 全链路核心缩写一图串联（从输入到部署）</text>
-        <rect x="18" y="54" width="152" height="92" rx="10" fill="rgba(37,99,235,0.10)" stroke="#2563eb" stroke-width="1.5"/>
-        <text x="94" y="80" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">1. 多模态解析</text>
-        <text x="94" y="102" text-anchor="middle" fill="#64748b" font-size="11.5">图文音视频统一处理</text>
-        <text x="94" y="122" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="600">扫描 PDF 必先 OCR</text>
-        <line x1="170" y1="100" x2="202" y2="100" stroke="#64748b" stroke-width="1.6" marker-end="url(#acpAr)"/>
-
-        <rect x="206" y="54" width="174" height="92" rx="10" fill="rgba(124,58,237,0.10)" stroke="#7c3aed" stroke-width="1.5"/>
-        <text x="293" y="80" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">2. 稠密 + BM25 稀疏</text>
-        <text x="293" y="102" text-anchor="middle" fill="#64748b" font-size="11.5">满格小数 vs 99%是0</text>
-        <text x="293" y="122" text-anchor="middle" fill="#7c3aed" font-size="11" font-weight="600">RRF 融合取 Top-K</text>
-        <line x1="380" y1="100" x2="412" y2="100" stroke="#64748b" stroke-width="1.6" marker-end="url(#acpAr)"/>
-
-        <rect x="416" y="54" width="160" height="92" rx="10" fill="rgba(180,83,9,0.10)" stroke="#d97706" stroke-width="1.5"/>
-        <text x="496" y="80" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">3. Rerank 精排</text>
-        <text x="496" y="102" text-anchor="middle" fill="#64748b" font-size="11.5">Cross-Encoder 逐条细看</text>
-        <text x="496" y="122" text-anchor="middle" fill="#d97706" font-size="11" font-weight="600">20 条里挑出前 3 条</text>
-        <line x1="576" y1="100" x2="608" y2="100" stroke="#64748b" stroke-width="1.6" marker-end="url(#acpAr)"/>
-
-        <rect x="612" y="54" width="158" height="92" rx="10" fill="rgba(5,150,105,0.10)" stroke="#059669" stroke-width="1.5"/>
-        <text x="691" y="80" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">4. LoRA / QLoRA</text>
-        <text x="691" y="102" text-anchor="middle" fill="#64748b" font-size="11.5">低秩薄补丁 + 4位压缩</text>
-        <text x="691" y="122" text-anchor="middle" fill="#059669" font-size="11" font-weight="600">单卡即可低成本微调</text>
-        <line x1="770" y1="100" x2="802" y2="100" stroke="#64748b" stroke-width="1.6" marker-end="url(#acpAr)"/>
-
-        <rect x="806" y="54" width="138" height="92" rx="10" fill="rgba(220,38,38,0.09)" stroke="#dc2626" stroke-width="1.5"/>
-        <text x="875" y="80" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">5. PAI 三剑客</text>
-        <text x="875" y="102" text-anchor="middle" fill="#64748b" font-size="11.5">W 书桌 / C 机房</text>
-        <text x="875" y="122" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="600">E 弹性高并发 API</text>
-
-        <text x="18" y="182" fill="#64748b" font-size="11.5">字母锚点秒记：DSW (Workshop 开发书桌) · DLC (Containers 多机多卡训练机房) · EAS (Elastic Service 弹性推理网关) · 百炼 (开箱即用应用工坊)</text>
-      </svg>`,
+      svgKey: "acpOverview",
       items: [
         {
           name: "稠密向量（Dense） vs 稀疏向量（Sparse）",
@@ -122,58 +85,7 @@ window.HUB_DATA.acp = {
       tab: "第 1 章｜RAG 全链路 (20-24%)",
       title: "第 1 章：大模型检索增强（RAG）全链路架构、高级优化与排障（最高权重）",
       summary: "ACP 考试第一大权重模块（约占 1/4 分值）。必须吃透「离线入库管道」「在线检索管道」「高级 RAG 技巧」「RAGAS 评测」和「故障定位表」。",
-      svg: `<svg viewBox="0 0 960 265" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <marker id="ragAr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M0,1 L10,5 L0,9 Z" fill="#64748b"/>
-          </marker>
-        </defs>
-        <text x="16" y="24" fill="currentColor" font-size="13.5" font-weight="800">离线入库管道（Indexing Pipeline）</text>
-        <rect x="16" y="38" width="160" height="58" rx="8" fill="rgba(37,99,235,0.10)" stroke="#2563eb"/>
-        <text x="96" y="62" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">文档解析与清洗</text>
-        <text x="96" y="81" text-anchor="middle" fill="#64748b" font-size="11">PDF/Word/表格/OCR</text>
-        <line x1="176" y1="67" x2="212" y2="67" stroke="#64748b" stroke-width="1.5" marker-end="url(#ragAr)"/>
-
-        <rect x="216" y="38" width="180" height="58" rx="8" fill="rgba(37,99,235,0.10)" stroke="#2563eb"/>
-        <text x="306" y="62" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">切分 Chunking + 元数据</text>
-        <text x="306" y="81" text-anchor="middle" fill="#64748b" font-size="11">递归/语义切分 + Overlap</text>
-        <line x1="396" y1="67" x2="432" y2="67" stroke="#64748b" stroke-width="1.5" marker-end="url(#ragAr)"/>
-
-        <rect x="436" y="38" width="175" height="58" rx="8" fill="rgba(124,58,237,0.10)" stroke="#7c3aed"/>
-        <text x="523" y="62" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">向量化 + 倒排索引</text>
-        <text x="523" y="81" text-anchor="middle" fill="#64748b" font-size="11">Embedding + BM25 分词</text>
-        <line x1="611" y1="67" x2="647" y2="67" stroke="#64748b" stroke-width="1.5" marker-end="url(#ragAr)"/>
-
-        <rect x="651" y="38" width="290" height="58" rx="8" fill="rgba(5,150,105,0.10)" stroke="#059669"/>
-        <text x="796" y="62" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">知识索引库（支持元数据预过滤）</text>
-        <text x="796" y="81" text-anchor="middle" fill="#64748b" font-size="11">DashVector / OpenSearch / AnalyticDB / Milvus</text>
-
-        <text x="16" y="138" fill="currentColor" font-size="13.5" font-weight="800">在线检索与生成管道（Query &amp; Generation Pipeline）</text>
-        <rect x="16" y="152" width="160" height="68" rx="8" fill="rgba(180,83,9,0.10)" stroke="#d97706"/>
-        <text x="96" y="176" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">Query 改写与路由</text>
-        <text x="96" y="195" text-anchor="middle" fill="#64748b" font-size="11">多轮指代消解 / HyDE</text>
-        <text x="96" y="210" text-anchor="middle" fill="#d97706" font-size="10.5">Multi-Query 扩展</text>
-        <line x1="176" y1="186" x2="212" y2="186" stroke="#64748b" stroke-width="1.5" marker-end="url(#ragAr)"/>
-
-        <rect x="216" y="152" width="180" height="68" rx="8" fill="rgba(124,58,237,0.10)" stroke="#7c3aed"/>
-        <text x="306" y="176" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">混合召回 + RRF 融合</text>
-        <text x="306" y="195" text-anchor="middle" fill="#64748b" font-size="11">稠密 Top20 + BM25 Top20</text>
-        <text x="306" y="210" text-anchor="middle" fill="#7c3aed" font-size="10.5">倒数排名融合去重</text>
-        <line x1="396" y1="186" x2="432" y2="186" stroke="#64748b" stroke-width="1.5" marker-end="url(#ragAr)"/>
-
-        <rect x="436" y="152" width="175" height="68" rx="8" fill="rgba(220,38,38,0.09)" stroke="#dc2626"/>
-        <text x="523" y="176" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">Rerank 精排截断</text>
-        <text x="523" y="195" text-anchor="middle" fill="#64748b" font-size="11">BGE-Reranker / GTE-Rerank</text>
-        <text x="523" y="210" text-anchor="middle" fill="#dc2626" font-size="10.5">精选 Top 3~5 + 阈值拒答</text>
-        <line x1="611" y1="186" x2="647" y2="186" stroke="#64748b" stroke-width="1.5" marker-end="url(#ragAr)"/>
-
-        <rect x="651" y="152" width="290" height="68" rx="8" fill="rgba(5,150,105,0.10)" stroke="#059669"/>
-        <text x="796" y="176" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">Prompt 组装 + 忠实生成 + 引用溯源</text>
-        <text x="796" y="195" text-anchor="middle" fill="#64748b" font-size="11">仅依据参考材料作答，无依据则明确拒答</text>
-        <text x="796" y="210" text-anchor="middle" fill="#059669" font-size="10.5">RAGAS 四维自动质检</text>
-
-        <text x="16" y="248" fill="#64748b" font-size="11.5">黄金原则：垃圾进＝垃圾出（Garbage In, Garbage Out）。文档解析与切片质量决定了 RAG 效果上限的 60% 以上。</text>
-      </svg>`,
+      svgKey: "ragFunnel",
       items: [
         {
           name: "1.1 文档解析与切片策略（Chunking & Overlap）",
@@ -228,6 +140,7 @@ window.HUB_DATA.acp = {
       tab: "第 2 章｜API 开发与框架 (16-17%)",
       title: "第 2 章：大模型应用开发、百炼 DashScope API 与主流开发框架",
       summary: "掌握 OpenAI 兼容协议、流式输出 SSE、Batch 批处理、多轮状态管理，以及通义千问模型族与 LangChain / LlamaIndex / Dify 定位差异。",
+      svgKey: "apiAppFlow",
       items: [
         {
           name: "2.1 同步调用 vs 流式输出（SSE） vs 批量推理（Batch）",
@@ -368,6 +281,7 @@ for chunk in resp:
       tab: "第 5 章｜部署与安全合规 (10-16%)",
       title: "第 5 章：云端生产部署、推理加速（vLLM）、算力治理与安全护栏",
       summary: "把阿里云 PAI / 百炼 / ECS / FC 部署场景、推理优化技术以及企业安全合规（防注入/脱敏/审计）一网打尽。",
+      svgKey: "paiDeployTopology",
       items: [
         {
           name: "5.1 生产部署 4 大路线选型（百炼 vs PAI-EAS vs ECS vs FC）",
@@ -403,6 +317,7 @@ for chunk in resp:
       tab: "第 6 章｜Prompt 工程 (15-24%)",
       title: "第 6 章：Prompt 提示词工程、结构化控制与解码参数精调",
       summary: "把 Prompt 从“凭感觉写小作文”升级为可测试、可版本化、抗注入的工程化接口规格。",
+      svgKey: "promptAnatomy",
       items: [
         {
           name: "6.1 生产级 Prompt 五要素 + 分隔符防注入",
